@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Organisation — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #273449; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #f43f5e; --accent-soft: rgba(244,63,94,0.14);
+      --green: #34d399; --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #0f172a, #4c0519); border-bottom: 1px solid var(--border); padding: 24px 28px 18px; position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 1050px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(244,63,94,0.35); font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { max-width: 1050px; margin: 24px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.18rem; color: var(--accent); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code { background: #0b1220; color: #fda4af; padding: 2px 6px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.9em; }
+    .tip, .warn { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 0.94rem; }
+    .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #fef3c7; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--green); font-weight: 500; cursor: pointer; }
+    .check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>📊 IT Organisation <span class="badge">Doel: 20/20 (Schriftelijk · ≥7/20 per deel!)</span></h1>
+      <p class="subtitle">Alle 5 hoofdstukken (ICT &amp; Organisatie, Structuren, Inkoop, Verkoop &amp; Facturen, e-Commerce) + jouw examennotities!</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('o1', this)">🏢 Blok 1: Organisatie, 7 Kennisgebieden &amp; Structuren</button>
+        <button class="tab-btn" onclick="showTab('o2', this)">🛒 Blok 2: Bedrijfsproces Inkoop (H3)</button>
+        <button class="tab-btn" onclick="showTab('o3', this)">🧾 Blok 3: Verkoop, Marketing &amp; Facturen (H4)</button>
+        <button class="tab-btn" onclick="showTab('o4', this)">🌐 Blok 4: e-Commerce (H5) &amp; Examenoefeningen</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BLOK 1 -->
+    <section id="o1" class="panel active">
+      <div class="card">
+        <h2>1. Organisatie &amp; De 7 Kennisgebieden (H1 — Examenvraag!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Automatisering:</strong> vervangen van menselijke arbeid door machines/computers (economische drijfveer).</li>
+          <li><strong>De 7 kennisgebieden voor een verantwoord ICT-project:</strong>
+            <ol>
+              <li>Algemene bedrijfsdoelen, bedrijfsfuncties, bedrijfsprocedures en personele invulling.</li>
+              <li>De vertaling van bedrijfsprocessen naar automatisering (ICT).</li>
+              <li>De juridische aspecten die samenhangen met automatisering en ICT-processen.</li>
+              <li>Welke automatisering- en ICT-oplossingen, voorzieningen en diensten voorhanden zijn en door wie te leveren.</li>
+              <li>De implementatie van de automatiseringsstructuur.</li>
+              <li>Het beheer, onderhoud en beschikbaar houden van ICT-toepassingen.</li>
+              <li>Het gebruik van ICT-toepassingen door eigen medewerkers en/of relaties.</li>
+            </ol>
+            <em>(1–3 = organisatorisch/management · 4–7 = technisch/ICT-specialisten.)</em>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Organigram &amp; Indelingscriteria (H2 — Examenvraag!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Formele</strong> (procedures &amp; gezag in organigram) vs. <strong>Informele organisatie</strong> (cultuur &amp; sociale structuur).</li>
+          <li><strong>3 substructuren:</strong> <strong>Functiestructuur</strong> (functies) · <strong>Personele structuur</strong> (bezetting) · <strong>Organieke structuur</strong> (afdelingen/teams).</li>
+          <li><strong>3 weergavevormen organigram:</strong> Verticaal (top-down) · Horizontaal (links → rechts) · Concentrisch (baas in het midden).</li>
+          <li><strong>4 Indelingscriteria (F-G-M-P):</strong>
+            <ul>
+              <li><strong>F-indeling (Functie):</strong> per expertise (Inkoop, Productie, Verkoop, HR, ICT).</li>
+              <li><strong>G-indeling (Geografie):</strong> per regio/provincie/land (Noord, Zuid).</li>
+              <li><strong>M-indeling (Markt):</strong> per klantgroep (Kleinhandel, Groothandel, Restaurants).</li>
+              <li><strong>P-indeling (Product):</strong> per product/dienst (Brood, Banket, iPhone, iPad).</li>
+            </ul>
+            <em>(Afwijken van F-indeling onder de top = <strong>divisie-organisatie</strong>.)</em>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. De 4 Hoofdvormen van Organisatiestructuren (2 Voordelen + 2 Gevaren!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead><tr><th>Structuur</th><th>Kenmerk</th><th>2 Voordelen</th><th>2 Gevaren / Nadelen</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lijnorganisatie</strong></td><td>Piramide; <strong>eenheid van bevel</strong> (1 baas).</td><td>1. Duidelijk wie baas &amp; verantwoordelijk is.<br>2. Beslissingen nemen gaat snel.</td><td>1. Bureaucratie &amp; lange weg.<br>2. <strong>Weinig ruimte voor specialisatie</strong> + weinig flexibiliteit.</td></tr>
+            <tr><td><strong>Lijn-staforganisatie</strong></td><td>Lijn + adviserende staf (evt. <em>functionele bevoegdheid</em> = dwingend advies, geen sanctierecht!).</td><td>1. Eenheid van bevel blijft + deskundigen ingeschakeld.<br>2. Lijnmanagers worden ontlast.</td><td>1. Staf te theoretisch.<br>2. Lijnmanager blijft verantwoordelijk voor fouten op advies staf (of staf krijgt te veel macht).</td></tr>
+            <tr><td><strong>Projectstructuur</strong></td><td>Tijdelijk autonoom team uit alle afdelingen met projectleider.</td><td>1. Geschikt voor grote/complexe projecten.<br>2. Bundelt kennis over afdelingen heen.</td><td>1. Duur en ingrijpend (mensen weg van gewone taak).<br>2. Mogelijke competentieproblemen met lijnmanagers.</td></tr>
+            <tr><td><strong>Matrixorganisatie</strong></td><td>Permanente project + functionele lijn (<strong>"dual bosses" = 2 bazen!</strong>).</td><td>1. <strong>Veel ruimte om zich in een vakgebied te specialiseren!</strong><br>2. Kleine kans op fouten (dubbele controle) &amp; geschikt voor complexe problemen.</td><td>1. Verwarring door tegenstrijdige belangen van 2 bazen.<br>2. Rapporteren kost veel tijd + vraagt goede samenwerking.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BLOK 2 -->
+    <section id="o2" class="panel">
+      <div class="card">
+        <h2>1. Het Generiek Inkoopproces (6 Stappen) &amp; Begrippen (H3) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Tactische inkoop / Sourcing (stappen 1–3, offerteprocedure):</strong> 1. <strong>Specificeren</strong> (reactief of proactief) → 2. <strong>Selecteren</strong> (marktonderzoek, long list → <strong>RFI</strong> → short list → <strong>RFP</strong> → scorematrix) → 3. <strong>Contracteren</strong> (onderhandelen + Algemene Voorwaarden; meeste besparingsruimte zit in stappen 1–3!).</li>
+          <li><strong>Operationele inkoop / Buying (stappen 4–6):</strong> 4. <strong>Bestellen</strong> (<strong>ATB</strong> intern goedkeuren → <strong>PO / Inkooporder</strong> naar leverancier) → 5. <strong>Bewaken</strong> (kwaliteit + leverbon + factuurcontrole) → 6. <strong>Nazorg &amp; evaluatie</strong>.</li>
+          <li><strong>Procurement:</strong> stappen 1–6 op strategisch/proactief niveau (kijkt verder dan aankoopprijs: <strong>TCO</strong>).</li>
+          <li><strong>E-procurement &amp; Maverick buying:</strong> digitaal inkopen om verwerkingskosten te verlagen en <strong>maverick/rogue buying</strong> (buiten contracten om kopen) te vermijden!</li>
+          <li><strong>Directe inkoop (BOM - Bill of Materials):</strong> direct in eindproduct (suiker voor chocolade). <strong>Indirecte inkoop (NPR - Non Product Related):</strong> ondersteunend (energie, kantoor, onderhoud).</li>
+          <li><strong>Separation of Duties (SoD):</strong> vanaf bepaald bedrag moeten meerdere personen goedkeuren.</li>
+          <li><strong>Inkooporganisatie:</strong> <strong>Centraal</strong> (bundelt volume, maar risico op weinig draagvlak) · <strong>Decentraal</strong> (hoog draagvlak, maar versnipperd volume) · <strong>Gecoördineerd</strong> (tijdelijke multidisciplinaire teams: combineert volume + draagvlak!).</li>
+          <li><strong>Documenten:</strong> ATB (intern) → Inkooporder/PO (intern + extern) → Leverbon (alleen hoeveelheden, <strong>geen geldbedragen!</strong>) → Factuur.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 3 -->
+    <section id="o3" class="panel">
+      <div class="card">
+        <h2>1. Verkoop, Marketing, AIDA &amp; CRM (H4) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>B2B vs. B2C:</strong> B2B heeft minder klanten (<strong>80/20-regel</strong>), langetermijnrelaties (accountmanagement), rationelere inkopers (TCO), en een <strong>DMU</strong> (Decision Making Unit).</li>
+          <li><strong>Marketing vs. Sales:</strong> Marketing = markt bewerken (<strong>4 P's: Prijs, Product, Promotie, Plaats</strong>), segmentatie → targeting → positionering, branding. Sales = orders binnenhalen (<strong>acquireren</strong>, koude acquisitie, <strong>prospect</strong>).</li>
+          <li><strong>AIDA-model (Trechter):</strong> <strong>A</strong>ttention/Awareness → <strong>I</strong>nterest → <strong>D</strong>esire → <strong>A</strong>ction. Leads kwalificeren gebeurt door <strong>Marketing én Sales samen</strong>.</li>
+          <li><strong>7 stappen persoonlijke verkoop:</strong> Prospecteren → Analyseren → Benaderen → Presenteren → Bezwaren overwinnen → Contracteren → Opvolgen (<em>referrals</em>).</li>
+          <li><strong>Verkoopdocumenten:</strong> Offerte (bindend aanbod!) → Bestelling (sales order) → Leveringsbon → Factuur (A/R invoice) → Creditnota (bij retour/fout/korting).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. BTW &amp; Factuurberekeningen (Rekenschema!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Bedrijven &amp; btw:</strong> bedrijf is doorgeefluik (ontvangen btw − betaalde btw = af te dragen aan fiscus) → kostprijs voor bedrijf is altijd <strong>excl. btw</strong>!</li>
+          <li><strong>4 Belgische btw-tarieven:</strong> <strong>0%</strong> (kranten/tijdschriften ≥48×/jaar) · <strong>6%</strong> (basis/sociaal: brood, boeken, geneesmiddelen, personenvervoer) · <strong>12%</strong> (kolen, sociale woningbouw, betaal-tv) · <strong>21%</strong> (standaard).</li>
+        </ul>
+        <div class="warn">
+          <strong>⚠️ Verplichte rekenvolgorde op elke factuur:</strong><br>
+          1. Bedrag handelsgoederen<br>
+          2. <strong>− Handelskorting</strong> *(alleen op goederen, NOOIT op kosten!)* = <strong>Netto verkoopbedrag</strong><br>
+          3. <strong>+ Aangerekende kosten</strong> (verpakking, vervoer) = <strong>Netto factuurbedrag</strong><br>
+          4. <strong>− Korting voor contant (financiële korting)</strong> = <strong>Maatstaf van heffing (MvH)</strong> *(altijd aftrekken voor btw, ook als klant niet contant betaalt!)*<br>
+          5. <strong>+ BTW</strong> (berekend op de MvH!)<br>
+          6. <strong>Bruto factuurbedrag</strong> = Netto factuurbedrag + BTW *(of MvH + BTW + financiële korting)*<br>
+          7. <em>Bij contante betaling:</em> Bruto factuurbedrag − korting voor contant.<br>
+          <strong>📌 Regel bij gemengde btw-tarieven:</strong> extra kosten (bv. verpakking) worden altijd aangerekend aan het <strong>laagste btw-tarief</strong> op die factuur!
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOK 4 -->
+    <section id="o4" class="panel">
+      <div class="card">
+        <h2>1. e-Commerce: SEM (SEA + SEO) &amp; Distributie (H5) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Conversie:</strong> percentage bezoekers dat effectief bestelt.</li>
+          <li><strong>SEM (Search Engine Marketing) = SEA + SEO:</strong>
+            <ul>
+              <li><strong>SEA:</strong> betaald adverteren in zoekmachines (gesponsorde posities).</li>
+              <li><strong>SEO:</strong> organisch hoog scoren op 3 pijlers: <strong>Inhoud</strong> (<em>content is king</em>, <strong>CTR</strong> = click-through rate), <strong>Techniek</strong> (<code>&lt;title&gt;</code>, <code>&lt;description&gt;</code>, <code>&lt;alt&gt;</code>, propere URL met koppeltekens <code>-</code> en géén underscores <code>_</code>, <strong>SSL/HTTPS</strong>, responsive, <code>XML-sitemap</code>, <code>robots.txt</code>, laadsnelheid) en <strong>Populariteit</strong> (kwalitatieve <strong>backlinks</strong> → PageRank 0–10).</li>
+            </ul>
+          </li>
+          <li><strong>Distributie:</strong> Bezorging (persoonlijk / niet-persoonlijk) vs. Ophalen. <strong>Kanaalconflict:</strong> fabrikant verkoopt online en passeert winkelier. <strong>Synergie</strong> (kanalen versterken elkaar) vs. <strong>Kannibalisatie</strong>.</li>
+          <li><strong>Omnichannel:</strong> alle kanalen naadloos verbonden + <strong>1 geïntegreerde klantendatabase</strong>. <strong>Frontoffice</strong> (zichtbaar voor klant) vs. <strong>Backoffice</strong> (ondersteuning, 99,95% beschikbaarheid).</li>
+          <li><strong>E-fulfilment:</strong> opslag + orderverwerking + koeriertransport. <strong>Dropshipping:</strong> handelaar bestelt door bij producent die rechtstreeks levert aan klant (geen voorraad nodig).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Examenoefeningen (Test jezelf!)</h2>
+        <h3>Oefening 1 — Factuurberekening</h3>
+        <p>Een bedrijf verkoopt goederen voor € 2.000 (excl. 21% btw), geeft 10% handelskorting, rekent € 40 verpakkingskosten aan, en geeft 2% korting voor contante betaling binnen 8 dagen. Bereken de <strong>Maatstaf van heffing</strong>, de <strong>BTW (21%)</strong>, het <strong>Bruto factuurbedrag</strong> en het <strong>te betalen bedrag bij contante betaling</strong>.</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor stapsgewijze oplossing</summary>
+          <ul>
+            <li>Goederen: € 2.000 − 10% handelskorting (€ 200) = € 1.800</li>
+            <li>+ Verpakkingskosten (€ 40) → <strong>Netto factuurbedrag = € 1.840</strong></li>
+            <li>− 2% financiële korting (€ 36,80) → <strong>Maatstaf van heffing = € 1.803,20</strong></li>
+            <li><strong>BTW (21% van € 1.803,20) = € 378,67</strong></li>
+            <li><strong>Bruto factuurbedrag:</strong> € 1.840 + € 378,67 = <strong>€ 2.218,67</strong></li>
+            <li><strong>Te betalen bij contante betaling:</strong> € 2.218,67 − € 36,80 = <strong>€ 2.181,87</strong></li>
+          </ul>
+        </details>
+
+        <h3>Oefening 2 — MC uit jouw examennotitie</h3>
+        <p>In welke organisatiestructuur is er <strong>veel ruimte voor specialisatie</strong> in een vakgebied (en waarin juist heel weinig)?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor antwoord</summary>
+          <p><strong>Veel ruimte voor specialisatie:</strong> <strong>Matrixorganisatie</strong> (en stafdiensten).<br>
+          <strong>Weinig ruimte voor specialisatie:</strong> <strong>Lijnorganisatie</strong>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Essentials — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #2e1f4f);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 28px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner { max-width: 1050px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(167,139,250,0.35);
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #1e1b4b; border-color: var(--accent); }
+    main { max-width: 1050px; margin: 24px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #0b1220;
+      color: #c4b5fd;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #0b1220;
+      color: #c4b5fd;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.88em;
+      margin: 8px 0;
+    }
+    .tip, .warn { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 0.94rem; }
+    .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #fef3c7; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    .check-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; color: var(--green); font-weight: 500; cursor: pointer;
+    }
+    .check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>🌐 Web Essentials <span class="badge">Doel: 20/20 (min. 16/20)</span></h1>
+      <p class="subtitle">Alle 7 modules (HTML, CSS, Tabellen, Git, Positionering/Flexbox, Responsive, Formulieren) + examenoefeningen.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('w1', this)">📄 Blok 1: HTML5 &amp; Structuur</button>
+        <button class="tab-btn" onclick="showTab('w2', this)">🎨 Blok 2: CSS &amp; Specificity</button>
+        <button class="tab-btn" onclick="showTab('w3', this)">📊 Blok 3: Tabellen &amp; Git</button>
+        <button class="tab-btn" onclick="showTab('w4', this)">📐 Blok 4: Positionering, Flexbox &amp; Responsive</button>
+        <button class="tab-btn" onclick="showTab('w5', this)">📝 Blok 5: Formulieren &amp; Oefeningen</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BLOK 1: HTML -->
+    <section id="w1" class="panel active">
+      <div class="card">
+        <h2>1. Webtalen, HTTP &amp; URL-onderdelen <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>HTML</strong> = structuur &amp; inhoud · <strong>CSS</strong> = opmaak &amp; stijl · <strong>JavaScript</strong> = interactiviteit.</li>
+          <li><strong>HTTP:</strong> request/response-protocol tussen client (browser) en server. Standaardpoorten: <code>http = 80</code>, <code>https = 443</code>.</li>
+          <li><strong>URL-onderdelen:</strong> <code>scheme://host:poort/pad?query=waarde#fragment</code>
+            <ul>
+              <li><code>Scheme/Protocol</code> (http, https, ftp) · <code>Host</code> (domein of IP) · <code>Poort</code> (optioneel) · <code>Padnaam</code> · <code>Query</code> (na <code>?</code>, paren gescheiden door <code>&amp;</code>) · <code>Fragment</code> (na <code>#</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Chrome DevTools:</strong> <code>F12</code> of <code>Ctrl+Shift+I</code> (Responsive toolbar: <code>Ctrl+Shift+M</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Verplichte HTML5-basis &amp; Conventies <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <pre>&lt;!doctype html&gt;
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;link rel="stylesheet" href="./style.css" /&gt;
+    &lt;title&gt;Paginatitel&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;</pre>
+        <ul>
+          <li><strong>Verplicht op PXL:</strong> <code>&lt;!doctype html&gt;</code>, <code>lang</code>-attribuut, <code>&lt;meta charset="utf-8"&gt;</code>, <code>&lt;meta name="viewport"&gt;</code>, alles in <strong>kleine letters</strong>, attribuutwaarden tussen <strong>dubbele quotes <code>"..."</code></strong> (geen schuine Word-quotes!), correct nesten &amp; sluiten.</li>
+          <li><strong>Inhoud &amp; opmaak scheiden:</strong> gebruik nooit het <code>style="..."</code>-attribuut in HTML.</li>
+          <li><strong>Entiteiten:</strong> <code>&amp;lt;</code> (<code>&lt;</code>) · <code>&amp;gt;</code> (<code>&gt;</code>) · <code>&amp;amp;</code> (<code>&amp;</code>) · <code>&amp;nbsp;</code> (vaste spatie) · <code>&amp;quot;</code> (<code>"</code>). Commentaar: <code>&lt;!-- tekst --&gt;</code>.</li>
+          <li><strong>Validatie:</strong> elke oefening moet foutloos door <code>validator.w3.org</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Block vs. Inline-block vs. Inline &amp; Semantiek <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead><tr><th>Eigenschap</th><th><code>block</code></th><th><code>inline-block</code></th><th><code>inline</code></th></tr></thead>
+          <tbody>
+            <tr><td>Nieuwe regel?</td><td>✅ Ja</td><td>❌ Nee</td><td>❌ Nee</td></tr>
+            <tr><td>Width &amp; height instelbaar?</td><td>✅ Ja</td><td>✅ Ja</td><td>❌ Nee (past zich aan inhoud aan)</td></tr>
+            <tr><td>Naast elkaar?</td><td>❌ Nee</td><td>✅ Ja</td><td>✅ Ja</td></tr>
+            <tr><td>Voorbeelden</td><td><code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code></td><td><code>&lt;img&gt;</code>, <code>&lt;button&gt;</code></td><td><code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;br&gt;</code></td></tr>
+          </tbody>
+        </table>
+        <div class="warn">
+          <strong>⚠️ Verplichte semantische structuurelementen (geen <code>&lt;div class="header"&gt;</code>!):</strong><br>
+          <code>&lt;header&gt;</code> (hoofding) · <code>&lt;nav&gt;</code> (navigatielinks) · <code>&lt;main&gt;</code> (hoofdinhoud) · <code>&lt;section&gt;</code> (onderdeel van geheel) · <code>&lt;article&gt;</code> (op zichzelf staand item, bv. nieuwsbericht/recept) · <code>&lt;aside&gt;</code> (randinfo/tip) · <code>&lt;footer&gt;</code> (voettekst).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Hyperlinks, Lijsten &amp; Media <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Links:</strong> <code>target="_self"</code> (huidig venster, default) vs. <code>target="_blank"</code> (nieuw tabblad).<br>
+              Relatief: <code>./</code> (huidige map), <code>../</code> (1 map omhoog). Interne link (anker): <code>id="deel1"</code> + <code>href="#deel1"</code>.</li>
+          <li><strong>Geneste lijsten:</strong> een geneste <code>&lt;ul&gt;</code> of <code>&lt;ol&gt;</code> staat <strong>altijd binnen een <code>&lt;li&gt;</code></strong>, nooit rechtstreeks als kind van <code>&lt;ul&gt;/&lt;ol&gt;</code>!</li>
+          <li><strong>Afbeeldingen (<code>&lt;img src="..." alt="..." /&gt;</code>):</strong> <code>alt</code> dient voor 1) toegankelijkheid (screenreader), 2) fallback bij kapotte afbeelding, 3) SEO. Groeperen met bijschrift: <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code>.</li>
+          <li><strong>Formaten:</strong> <strong>GIF</strong> (256 kleuren, lossless, animatie, transparantie) · <strong>JPEG</strong> (16M kleuren, lossy, foto's, geen transparantie) · <strong>PNG</strong> (16M kleuren, lossless, transparantie) · <strong>SVG</strong> (vector) · <strong>WebP</strong> (modern, klein + transparantie).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 2: CSS -->
+    <section id="w2" class="panel">
+      <div class="card">
+        <h2>1. CSS Selectors <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <p>Op PXL gebruiken we <strong>altijd externe CSS</strong> (<code>&lt;link rel="stylesheet" href="./style.css" /&gt;</code>), géén inline of interne CSS.</p>
+        <table>
+          <thead><tr><th>Type</th><th>Voorbeeld</th><th>Wat selecteert het?</th></tr></thead>
+          <tbody>
+            <tr><td>Tag</td><td><code>p</code> · <code>h1, h2</code></td><td>Alle <code>&lt;p&gt;</code>-tags · alle <code>&lt;h1&gt;</code> en <code>&lt;h2&gt;</code>.</td></tr>
+            <tr><td>Class</td><td><code>.important</code> · <code>p.important</code></td><td>Elementen met <code>class="important"</code> · enkel <code>&lt;p&gt;</code> met die class.</td></tr>
+            <tr><td>ID</td><td><code>#special</code></td><td>Uniek element met <code>id="special"</code> (max. 1x per pagina).</td></tr>
+            <tr><td>Wildcard</td><td><code>*</code></td><td>Alle elementen (voorzichtig gebruiken, bv. <code>box-sizing</code>).</td></tr>
+            <tr><td>Contextueel</td><td><code>ul .menu li</code></td><td><code>&lt;li&gt;</code> binnen <code>.menu</code> binnen <code>&lt;ul&gt;</code>.</td></tr>
+            <tr><td>Attribuut</td><td><code>img[alt]</code> · <code>img:not([alt])</code><br><code>a[href^="https://"]</code> · <code>a[href$="pxl.be"]</code></td><td>Met attribuut · zonder attribuut · begint met <code>^=</code> · eindigt op <code>$=</code>.</td></tr>
+            <tr><td>Pseudo-class</td><td><code>a:hover</code> · <code>tr:nth-child(even)</code></td><td>Staat/positie van een element.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>2. Eenheden, Kleuren, Tekst &amp; Boxmodel <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Eenheden:</strong> <code>px</code> (absoluut) · <code>pt</code> (print, 1/72 inch) · <code>%</code> (t.o.v. parent) · <code>em</code> (t.o.v. huidige <code>font-size</code>) · <code>rem</code> (t.o.v. root <code>&lt;html&gt;</code>, standaard 16px).</li>
+          <li><strong>Kleuren:</strong> Hex (<code>#RRGGBB</code>, met alpha <code>#RRGGBBAA</code>, bv. <code>#663399</code> = rebeccapurple) · <code>rgb(r,g,b)</code> / <code>rgba(r,g,b,a)</code> · <code>hsl(h,s%,l%)</code> / <code>hsla(...)</code>.</li>
+          <li><strong>Font shorthand:</strong> <code>font: italic small-caps bold 16px/1.5 Arial, sans-serif;</code> (verplicht: <code>font-size</code> + <code>font-family</code>; namen met spaties tussen quotes <code>"Open Sans"</code>). Generieke fallbacks: <code>serif</code>, <code>sans-serif</code>, <code>monospace</code>, <code>cursive</code>, <code>fantasy</code>.</li>
+          <li><strong>Boxmodel (binnen → buiten):</strong> <strong>Content → Padding → Border → Margin</strong>.</li>
+          <li><strong>Shorthand richtingen (klokwijs!):</strong>
+            <ul>
+              <li>1 waarde: rondom · 2 waarden: <code>boven/onder links/rechts</code> · 3 waarden: <code>boven links/rechts onder</code> · 4 waarden: <code>boven rechts onder links</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Lijsten in CSS:</strong> <code>list-style-type</code> (<code>disc/circle/square/none</code>, <code>decimal/lower-roman/upper-alpha</code>), <code>list-style-position</code> (<code>inside/outside</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Origin &amp; Specificity (Gouden examenstof!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Origin (laag → hoog):</strong> <code>User agent</code> (browser-standaard) → <code>User</code> → <strong><code>Author</code></strong> (jouw CSS).</li>
+          <li><strong>Specificity <code>(a-b-c)</code>:</strong>
+            <ul>
+              <li><strong>a</strong> = aantal ID-selectors (<code>#id</code>)</li>
+              <li><strong>b</strong> = aantal class- / attribuut- / pseudo-class-selectors (<code>.class</code>, <code>[alt]</code>, <code>:hover</code>)</li>
+              <li><strong>c</strong> = aantal tag-selectors (<code>p</code>, <code>div</code>) · Wildcard <code>*</code> = <code>0-0-0</code>.</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="warn">
+          <strong>⚠️ Voorbeeldvolgorde (hoog → laag):</strong><br>
+          <code>#special.highlight</code> (<strong>1-1-0</strong>) &gt; <code>#special</code> (<strong>1-0-0</strong>) &gt; <code>.cool .highlight p</code> (<strong>0-2-1</strong>) &gt; <code>p.highlight</code> (<strong>0-1-1</strong>) &gt; <code>.highlight</code> (<strong>0-1-0</strong>) &gt; <code>p</code> (<strong>0-0-1</strong>).<br>
+          <em>Bij gelijke specificity wint de laatste regel in de CSS. <code>!important</code> overschrijft alles (alleen in noodgevallen gebruiken).</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOK 3: TABELLEN & GIT -->
+    <section id="w3" class="panel">
+      <div class="card">
+        <h2>1. HTML-tabellen &amp; CSS-tabelopmaak <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Structuur:</strong> <code>&lt;table&gt;</code> → <code>&lt;caption&gt;</code> (titel; CSS <code>caption-side: top/bottom</code>), <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;tr&gt;</code> (rij), <code>&lt;th&gt;</code> (kopcel, met <code>scope="col"</code> of <code>scope="row"</code> voor screenreaders), <code>&lt;td&gt;</code> (datacel).</li>
+          <li><strong>Samenvoegen:</strong> <code>colspan="2"</code> (over 2 kolommen) · <code>rowspan="2"</code> (over 2 rijen). Begin altijd linksboven.</li>
+          <li><strong>Randen:</strong> <code>border-collapse: collapse;</code> (randen samengevoegd tot 1 strakke lijn) vs. <code>separate</code> (+ <code>border-spacing</code>).</li>
+          <li><strong>Kolombreedte:</strong> <code>table-layout: auto;</code> (past zich aan inhoud aan) vs. <code>table-layout: fixed;</code> (alle kolommen gelijk).</li>
+          <li><strong>Overlopende tekst (op <code>td</code>!):</strong> <code>word-wrap: break-word;</code> OF afkappen met <code>...</code>: <code>overflow: hidden; white-space: nowrap; text-overflow: ellipsis;</code></li>
+          <li><strong><code>:nth-child(...)</code>:</strong> telt binnen de parent (<code>thead</code> en <code>tbody</code> tellen apart!). <code>2n</code> = <code>even</code> · <code>2n+1</code> = <code>odd</code> · <code>5n+2</code> = 2e, 7e, 12e...</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Git &amp; GitHub <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <div class="warn">
+          <strong>⚠️ Belangrijk:</strong> Sla Git-repositories <strong>NOOIT</strong> op in OneDrive, Dropbox of Google Drive (corruptie van de verborgen <code>.git</code>-map)! Gebruik bv. <code>~/Projects</code>.
+        </div>
+        <ul>
+          <li><strong>3 zones van Git:</strong> <strong>Working Directory</strong> (werkmap) → <code>git add</code> → <strong>Staging Area</strong> (wachtkamer) → <code>git commit</code> → <strong>Local Repository</strong> (<code>.git</code>-database).</li>
+          <li><strong>Verplichte eenmalige config:</strong> <code>git config --global user.name "..."</code> &amp; <code>git config --global user.email "...@student.pxl.be"</code>.</li>
+          <li><strong>HTTPS vs. SSH:</strong> HTTPS (poort 443, Git Credential Manager / <code>gh auth login</code>) vs. SSH (poort 22, <code>ssh-keygen -t ed25519</code>, publieke sleutel <code>.pub</code> op GitHub).</li>
+          <li><strong><code>.gitignore</code>:</strong> sluit ongewenste mappen/bestanden uit (<code>.idea/</code>, <code>.vscode/</code>, <code>.DS_Store</code>, <code>Thumbs.db</code>, <code>node_modules/</code>).</li>
+          <li><strong>Dagelijkse cyclus:</strong> <code>git clone &lt;url&gt;</code> → <code>git status</code> → <code>git add .</code> → <code>git commit -m "bericht"</code> → <code>git push</code>.</li>
+          <li><strong>Geschiedenis &amp; terugdraaien:</strong>
+            <ul>
+              <li><code>git log --oneline</code> · <code>git checkout &lt;hash&gt;</code> (geeft <em>detached HEAD</em>; terugkeren met <code>git checkout main</code>).</li>
+              <li><strong><code>git reset --soft / --hard &lt;hash&gt;</code>:</strong> wist geschiedenis (<code>--hard</code> wist ook werkmap!) → <strong>alleen gebruiken vóór je hebt gepusht!</strong></li>
+              <li><strong><code>git revert &lt;hash&gt;</code>:</strong> maakt een <strong>nieuwe inverse commit</strong> → <strong>altijd gebruiken als het al op GitHub staat / in team!</strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 4: POSITIONERING, FLEXBOX & RESPONSIVE -->
+    <section id="w4" class="panel">
+      <div class="card">
+        <h2>1. Box-sizing &amp; Positionering <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong><code>* { box-sizing: border-box; }</code> (VERPLICHT!):</strong> neemt <code>padding</code> en <code>border</code> mee ín de opgegeven <code>width</code> en <code>height</code> (anders wordt een box van 200px met 20px padding + 1px border 242px breed!).</li>
+          <li><strong><code>float: left | right;</code> + <code>clear: left | right | both;</code>:</strong> alleen nog voor tekst om afbeelding te laten vloeien, <strong>nooit</strong> meer voor paginalay-out.</li>
+          <li><strong>5 soorten <code>position</code>:</strong>
+            <ul>
+              <li><code>static</code> (standaard): normale flow; <code>top/left/right/bottom</code> en <code>z-index</code> werken <strong>niet</strong>.</li>
+              <li><code>relative</code>: verschuift t.o.v. eigen normale positie, maar <strong>houdt zijn plaats</strong> in de flow.</li>
+              <li><code>absolute</code>: uit de normale flow; positioneert zich t.o.v. dichtstbijzijnde parent die <strong>niet <code>static</code></strong> is.</li>
+              <li><code>fixed</code>: uit de flow; vast t.o.v. de <strong>viewport</strong> (blijft staan bij scrollen).</li>
+              <li><code>sticky</code>: combinatie van <code>relative</code> + <code>fixed</code> (blijft plakken zodra drempel bij scrollen bereikt is).</li>
+            </ul>
+          </li>
+          <li><strong><code>z-index</code>:</strong> bepaalt stapelvolgorde (hoger = vooraan); werkt <strong>alleen</strong> als <code>position</code> niet <code>static</code> is.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Flexbox (Alleen directe children!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Container:</strong> <code>display: flex;</code> · <code>flex-direction: row | column;</code> · <code>flex-wrap: nowrap | wrap;</code> · <code>gap: 10px;</code></li>
+          <li><strong>Uitlijning:</strong> <code>justify-content</code> = <strong>hoofd-as</strong> · <code>align-items</code> = <strong>kruis-as</strong> (<code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>stretch</code>).<br>
+              <em>⚠️ Bij <code>flex-direction: column</code> draaien de assen om: <code>justify-content</code> wordt verticaal en <code>align-items</code> horizontaal!</em></li>
+          <li><strong>Flex-items (children):</strong> <code>flex-grow</code> (groeifactor) · <code>flex-shrink</code> (krimpfactor) · <code>flex-basis</code> (begingrootte) · <code>align-self</code> (overschrijft <code>align-items</code> voor 1 item).</li>
+          <li><em>(<code>display: grid</code> is geen leerstof in dit vak.)</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Responsive Design &amp; Media Queries <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Verplichte viewport tag:</strong> <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</code></li>
+          <li><strong>Media types:</strong> <code>all</code> · <code>screen</code> · <code>print</code> (<code>speech</code> = out-of-scope).</li>
+          <li><strong>Media queries &amp; breakpoints:</strong>
+            <pre>@media screen and (max-width: 600px) { ... } /* t/m 600px */
+@media screen and (min-width: 600px) and (max-width: 900px) { ... }</pre>
+          </li>
+          <li><strong>⚠️ Volgorde is cruciaal:</strong> plaats je algemene CSS <strong>bovenaan</strong> en je <code>@media</code>-queries <strong>onderaan</strong> (anders overschrijft de algemene regel je media query!).</li>
+          <li><strong>Externe stylesheet per scherm:</strong> <code>&lt;link rel="stylesheet" media="screen and (max-width: 600px)" href="mobile.css" /&gt;</code></li>
+          <li><strong>Responsieve afbeelding:</strong> <code>img { width: 100%; max-width: 600px; height: auto; }</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 5: FORMULIEREN & OEFENINGEN -->
+    <section id="w5" class="panel">
+      <div class="card">
+        <h2>1. Formulieren, Inputs, Validatie &amp; GET/POST <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong><code>&lt;form action="url" method="POST"&gt;</code>:</strong> bij bestandsupload (<code>type="file"</code>) is <code>enctype="multipart/form-data"</code> verplicht!</li>
+          <li><strong>⚠️ Button-valkuil:</strong> een <code>&lt;button&gt;</code> zonder <code>type</code> is in een formulier standaard <code>type="submit"</code>! Wil je een gewone knop: zet expliciet <code>type="button"</code> (of <code>type="reset"</code>).</li>
+          <li><strong><code>&lt;label for="naamId"&gt;</code> + <code>id="naamId"</code> + <code>name="sleutel"</code>:</strong> <code>for</code> moet gelijk zijn aan <code>id</code> (toegankelijkheid); <strong>zonder <code>name</code> wordt een veld NIET meegestuurd!</strong></li>
+          <li><strong>Input-types &amp; attributen:</strong> <code>text</code>, <code>password</code> (enkel visueel gemaskeerd!), <code>email</code>, <code>number</code> (<code>min/max/step</code>), <code>range</code>, <code>checkbox</code> (<strong>GDPR:</strong> nooit standaard <code>checked</code> voor akkoord/nieuwsbrief!), <code>radio</code> (zelfde <code>name</code> = 1 keuze + automatisch <code>required</code>), <code>date</code>, <code>hidden</code>, <code>file</code>, <code>color</code>, <code>tel</code>, <code>url</code>, <code>search</code>.</li>
+          <li><strong>Overige elementen:</strong> <code>&lt;textarea rows="4" cols="40"&gt;inhoud tussen tags!&lt;/textarea&gt;</code> · <code>&lt;select&gt;</code> + <code>&lt;option selected disabled&gt;</code> · <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> · <code>&lt;datalist&gt;</code>.</li>
+          <li><strong>Validatie:</strong> HTML-attributen (<code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>) zijn <strong>frontendvalidatie</strong> (kan door gebruiker uitgeschakeld worden!) → <strong>backendvalidatie blijft altijd verplicht (<em>Never trust user input!</em>)</strong>.</li>
+          <li><strong><code>GET</code> vs. <code>POST</code>:</strong> <code>GET</code> zet data als queryparameters in de URL (zichtbaar, voor zoekopdrachten). <code>POST</code> zet data in de HTTP-body (veiliger, verplicht voor wachtwoorden/gevoelige data + HTTPS!).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Examenoefeningen (Test jezelf!)</h2>
+
+        <h3>Oefening 1 — Specificity berekenen</h3>
+        <p>Een <code>&lt;p id="intro" class="highlight lead"&gt;</code> krijgt deze 3 regels in precies deze volgorde. Welke kleur krijgt de tekst?</p>
+        <pre>#intro { color: blue; }
+.lead.highlight { color: green; }
+p#intro.highlight { color: red; }</pre>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p><strong>Rood (<code>red</code>)</strong> — <code>p#intro.highlight</code> heeft specificity <strong>1-1-1</strong>, wat hoger is dan <code>#intro</code> (<strong>1-0-0</strong>) en <code>.lead.highlight</code> (<strong>0-2-0</strong>).</p>
+        </details>
+
+        <h3>Oefening 2 — Fouten spotten in een formulier</h3>
+        <pre>&lt;form action="/login" method="GET"&gt;
+  &lt;label for="user"&gt;Naam&lt;/label&gt;
+  &lt;input type="text" id="username" /&gt;
+  &lt;input type="password" name="pw" /&gt;
+  &lt;button&gt;Annuleer&lt;/button&gt;
+&lt;/form&gt;</pre>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor de 4 fouten</summary>
+          <ul>
+            <li>1. <code>method="GET"</code> voor een wachtwoord (moet <code>POST</code> zijn!).</li>
+            <li>2. <code>for="user"</code> komt niet overeen met <code>id="username"</code>.</li>
+            <li>3. Het tekstveld heeft geen <code>name</code>-attribuut (wordt niet verzonden!).</li>
+            <li>4. <code>&lt;button&gt;Annuleer&lt;/button&gt;</code> heeft geen <code>type="button"</code> of <code>type="reset"</code>, dus verstuurt hij het formulier!</li>
+          </ul>
+        </details>
+
+        <h3>Oefening 3 — Box-sizing &amp; Flexbox</h3>
+        <p>Een <code>&lt;section&gt;</code> heeft <code>width: 200px; padding: 15px; border: 2px solid black;</code>. Hoe breed is hij mét en zónder <code>box-sizing: border-box</code>?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p>Zonder <code>border-box</code>: <code>200 + 15 + 15 + 2 + 2 = <strong>234px</strong></code>.<br>Met <code>box-sizing: border-box</code>: precies <strong><code>200px</code></strong>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

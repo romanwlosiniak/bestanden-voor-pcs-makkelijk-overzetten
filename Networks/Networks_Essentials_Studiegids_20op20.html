@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networks Essentials — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 28px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 24px auto 60px;
+      padding: 0 24px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card h3 {
+      margin: 16px 0 8px;
+      font-size: 1rem;
+      color: #e2e8f0;
+    }
+
+    ul,
+    ol {
+      margin: 6px 0 10px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    code {
+      background: #0b1220;
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.9em;
+    }
+
+    .tip,
+    .warn {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    .tip {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+
+    .warn {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      color: #fef3c7;
+    }
+
+    .danger {
+      background: var(--rose-soft);
+      border-left: 4px solid var(--rose);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      accent-color: var(--green);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .mini-box h4 {
+      margin: 0 0 8px;
+      color: #f8fafc;
+      font-size: 0.98rem;
+    }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>🌐 Networks Essentials <span class="badge">Doel: 20/20 (min. 16/20)</span></h1>
+      <p class="subtitle">Alle 7 lessen + Cisco IOS + Subnetting + VLSM — klik op een blok, lees het rustig door en vink
+        af wat je kent.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('b1', this)">📦 Blok 1: IPv4, DHCP, TCP/UDP (Les 1–2)</button>
+        <button class="tab-btn" onclick="showTab('b2', this)">📦 Blok 2: OSI, Switch, ARP, QUIC, DNS (Les 3–4)</button>
+        <button class="tab-btn" onclick="showTab('b3', this)">📦 Blok 3: Routing, NAT, Wifi, Firewall, IOS (Les
+          5–7)</button>
+        <button class="tab-btn" onclick="showTab('b4', this)">📦 Blok 4: Subnetting & VLSM</button>
+        <button class="tab-btn" onclick="showTab('b5', this)">🔌 Blok 5: Packet Tracer &amp; Cisco IOS</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+      <h2>🎙️ NotebookLM Podcast: Networks Essentials (Compleet — Blok 1 t/m 5)</h2>
+      <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"De grootste examenvalkuilen van Network Essentials"</em> (20:07) — blijft zichtbaar bij het wisselen tussen alle blokken (<code>audio/Networks_Compleet_Podcast.m4a</code>).</p>
+      <audio controls style="width:100%; outline:none;">
+        <source src="./audio/Networks_Compleet_Podcast.m4a" type="audio/mp4" />
+        Je browser ondersteunt geen audio-element.
+      </audio>
+    </div>
+
+    <!-- BLOK 1 -->
+    <section id="b1" class="panel active">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>&#127897;&#65039; Diepgaande Podcast: Blok 1 &mdash; IPv4, DHCP &amp; TCP/UDP (14:21)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"IPv4-subnetten DHCP en TCP versus UDP"</em> &mdash; volledige lesnotities van Les 01 &amp; 02 (<code>audio/Networks_Blok1_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/Networks_Blok1_Podcast.m4a" type="audio/mp4" />
+          <source src="./audio/IPv4-subnetten_DHCP_en_TCP_versus_UDP.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. IPv4-adres, Subnetmasker & Logische AND <label class="check-label"><input type="checkbox"> Gekend</label>
+        </h2>
+        <ul>
+          <li><strong>IPv4-adres:</strong> <code>32 bits</code> = <code>4 octets</code> (elk octet = 8 bits, waarde
+            <code>0</code> t/m <code>255</code>), bv. <code>192.168.1.10</code>.
+          </li>
+          <li><strong>Bitgewichten per octet (MSB → LSB):</strong> <code>128 | 64 | 32 | 16 | 8 | 4 | 2 | 1</code><br>
+            <span style="color:var(--muted)">MSB = Most Significant Bit (links, 128) · LSB = Least Significant Bit
+              (rechts, 1).</span>
+          </li>
+          <li><strong>Subnetmasker:</strong> <code>32-bits</code> masker dat bepaalt welk deel <strong>netwerk</strong>
+            (<code>1</code>-bits) en welk deel <strong>host</strong> (<code>0</code>-bits) is. Korte notatie =
+            <strong>prefix</strong>, bv. <code>255.255.255.0</code> = <code>/24</code>.
+          </li>
+          <li><strong>Logische AND (<code>IP AND Subnetmasker = Netwerkadres</code>):</strong> <code>1 AND 1 = 1</code>,
+            alle andere combinaties = <code>0</code>. Twee hosts zitten in hetzelfde netwerk als hun
+            <strong>netwerkadres</strong> gelijk is.
+          </li>
+        </ul>
+        <div class="warn">
+          <strong>⚠️ Examenregel geldige adressen:</strong><br>
+          • <strong>Netwerkadres</strong> (alle hostbits = <code>0</code>) → <strong>niet</strong> geldig voor een
+          host.<br>
+          • <strong>Broadcastadres</strong> (alle hostbits = <code>1</code>) → <strong>niet</strong> geldig voor een
+          host.<br>
+          • <strong>Bruikbare hostrange:</strong> <code>netwerkadres + 1</code> t/m <code>broadcastadres - 1</code>.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. DHCP (D.O.R.A.) & APIPA <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <div class="grid-2">
+          <div class="mini-box">
+            <h4>Wat geeft DHCP mee?</h4>
+            <ol>
+              <li><strong>IP-adres</strong> (uit de scope)</li>
+              <li><strong>Subnetmasker</strong></li>
+              <li><strong>Default gateway</strong> (router naar buiten)</li>
+              <li><strong>DNS-server(s)</strong></li>
+              <li><strong>Lease time</strong> (geldigheidsduur, bv. 8 dagen)</li>
+            </ol>
+          </div>
+          <div class="mini-box">
+            <h4>De 4 stappen van D.O.R.A.</h4>
+            <ol>
+              <li><strong>Discover</strong> <em>(broadcast)</em>: client zoekt DHCP-server.</li>
+              <li><strong>Offer</strong>: server(s) bieden een vrij IP aan.</li>
+              <li><strong>Request</strong>: client kiest één aanbod en vraagt het aan.</li>
+              <li><strong>Ack</strong>: server bevestigt → client mag IP gebruiken.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>💡 APIPA (Automatic Private IP Addressing):</strong> bereik <code>169.254.0.0 – 169.254.255.255</code>
+          (<code>169.254.x.x</code>).<br>
+          • <strong>Wanneer?</strong> Toestel staat op DHCP, maar krijgt geen antwoord van een DHCP-server.<br>
+          • <strong>Kan wel:</strong> communiceren (<code>ping</code>) met toestellen op <strong>hetzelfde lokale
+            segment</strong> met APIPA.<br>
+          • <strong>Kan niet:</strong> naar andere netwerken of het internet (geen gateway).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. TCP vs. UDP, Poorten & Three-Way Handshake <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <ul>
+          <li><strong>Poort:</strong> logisch nummer voor een dienst/applicatie. <strong>HTTP</strong> = TCP
+            <code>80</code> | <strong>HTTPS</strong> = TCP <code>443</code>. (Serverpoorten meestal
+            <code>&lt; 1024/2048</code>, clientpoorten <code>&gt; 49152</code>.)
+          </li>
+          <li><strong>TCP:</strong> verbinding-georiënteerd &amp; <strong>betrouwbaar</strong> (segmentatie, ACK's,
+            volgordecontrole, flow control, hertransmissie).</li>
+          <li><strong>TCP Three-Way Handshake:</strong> <strong>1. <code>SYN</code></strong> (client → server) →
+            <strong>2. <code>SYN-ACK</code></strong> (server → client) → <strong>3. <code>ACK</code></strong> (client →
+            server).
+          </li>
+          <li><strong>UDP:</strong> connectionless, géén handshake, géén leverings-/volgordegarantie, sneller &amp;
+            minder overhead (bv. DNS, streaming, VoIP, gaming, QUIC).</li>
+          <li><strong>Latency:</strong> tijd dat een pakket nodig heeft naar de ontvanger en terug.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Windows & PowerShell Troubleshooting (Les 02) <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Commando</th>
+              <th>Wat doet het?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ipconfig /all</code></td>
+              <td>Toont IP, masker, gateway, DNS, DHCP en <strong>Physical Address (= MAC)</strong>.</td>
+            </tr>
+            <tr>
+              <td><code>python -m http.server 80</code></td>
+              <td>Start een eenvoudige test-webserver op TCP poort 80.</td>
+            </tr>
+            <tr>
+              <td><code>Test-NetConnection &lt;IP&gt; -Port 80</code></td>
+              <td>Test of TCP poort 80 op het doel bereikbaar is.</td>
+            </tr>
+            <tr>
+              <td><code>netstat</code> / <code>Get-NetTCPConnection</code></td>
+              <td>Toont actieve verbindingen en luisterende poorten (status <code>LISTENING</code>).</td>
+            </tr>
+            <tr>
+              <td><code>Get-NetFirewallPortFilter</code> / <code>New-NetFirewallRule</code></td>
+              <td>Bekijkt firewall-poortfilters of maakt een nieuwe regel (bv. TCP 80 openen).</td>
+            </tr>
+            <tr>
+              <td><code>PrefixOrigin</code> (PowerShell)</td>
+              <td><code>Manual</code> = statisch IP · <code>WellKnown</code> = automatisch systeemadres
+                (localhost/APIPA/IPv6).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BLOK 2 -->
+    <section id="b2" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 2 — OSI, Switch, ARP, QUIC &amp; DNS (28:01)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Examenvalkuilen van OSI ARP en DNS"</em> — volledige oningekorte lesnotities van Les 03 &amp; 04 (<code>audio/Networks_Blok2_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/Networks_Blok2_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. Het OSI-model (7 lagen) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Laag</th>
+              <th>Naam</th>
+              <th>Taak & Protocollen</th>
+              <th>Toestellen</th>
+              <th>PDU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>7</strong></td>
+              <td>Application</td>
+              <td><code>HTTP</code>, <code>HTTPS</code>, <code>DNS</code>, <code>DHCP</code>, <code>SMTP</code></td>
+              <td>End & network devices</td>
+              <td><strong>Data</strong></td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td>Presentation</td>
+              <td>Formaatconversie (<code>UTF-8</code>, <code>png</code>), encryptie (<code>TLS</code>), compressie</td>
+              <td>End devices</td>
+              <td><strong>Data</strong></td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td>Session</td>
+              <td>Sessies opzetten, in stand houden, herstellen, afsluiten</td>
+              <td>End devices</td>
+              <td><strong>Data</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Transport</td>
+              <td><strong>Poorten</strong>, <code>TCP</code>/<code>UDP</code>, segmentatie (1460B), betrouwbaarheid</td>
+              <td>End devices, firewall</td>
+              <td><strong>Segment</strong> (TCP) / <strong>Datagram</strong> (UDP)</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Network</td>
+              <td><strong>IP-adressering</strong>, routering tussen netwerken</td>
+              <td><strong>Router</strong></td>
+              <td><strong>Packet</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Data Link</td>
+              <td><strong>MAC-adressen</strong>, switching in LAN (sublagen: <strong>LLC</strong> &amp;
+                <strong>MAC</strong>)
+              </td>
+              <td><strong>Switch</strong>, <strong>NIC</strong></td>
+              <td><strong>Frame</strong></td>
+            </tr>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Physical</td>
+              <td>Bits, kabels, RJ-45, signalen, snelheid</td>
+              <td>Kabels, RJ-45, patchpaneel</td>
+              <td><strong>Bits</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tip"><strong>💡 Onthouden:</strong> Poorten = <strong>Layer 4</strong> | IP = <strong>Layer
+            3</strong> | MAC = <strong>Layer 2</strong>.</div>
+      </div>
+
+      <div class="card">
+        <h2>2. MAC-adres, Communicatietypes, Switch & ARP <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <ul>
+          <li><strong>MAC-adres (Physical / Hardware / BIA = Burned-In Address):</strong> <code>48 bits</code> (6
+            bytes), bv. <code>A4-C3-F0-12-34-56</code> (Cisco: <code>A4C3.F012.3456</code>).<br>
+            Eerste 24 bits = <strong>OUI</strong> (fabrikant) · Laatste 24 bits = <strong>NIC-specifiek deel</strong>.
+          </li>
+          <li><strong>Unicast:</strong> 1 zender → 1 ontvanger | <strong>Multicast:</strong> 1 → groep (IP
+            <code>224.0.0.0–239.255.255.255</code>, MAC <code>01:00:5E:xx:xx:xx</code>).
+          </li>
+          <li><strong>Broadcast:</strong> Limited IP = <code>255.255.255.255</code> · Directed IP = hostbits 1 (bv.
+            <code>192.168.1.255/24</code>) · MAC = <code>FF:FF:FF:FF:FF:FF</code>.<br>
+            <em>⚠️ Een bron-IP kan nooit een multicast- of broadcastadres zijn!</em>
+          </li>
+          <li><strong>Switch-werking:</strong> 1) <strong>Learning</strong> (bron-MAC + poort opslaan) → 2)
+            <strong>Forwarding</strong> (bestemmings-MAC gekend → 1 poort) of <strong>Flooding</strong>
+            (onbekend/broadcast → alle poorten behalve inkomende) → 3) <strong>Aging</strong> (300 sec / 5 min). Cisco:
+            <code>show mac-address-table</code>.
+          </li>
+          <li><strong>ARP:</strong> Vertaalt IP → MAC binnen hetzelfde subnet. <strong>ARP-request = broadcast</strong>
+            (<code>FF:FF:FF:FF:FF:FF</code>), <strong>ARP-reply = unicast</strong>. Opslag in <strong>ARP-cache</strong>
+            (<code>arp -a</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. QUIC & HTTP/3 <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>QUIC = UDP + ingebouwde encryptie (TLS 1.3) + sessiebeheer</strong> (Layer 4, 5 &amp; 6 in één
+            protocol bovenop UDP 443).</li>
+          <li><strong>HTTP/3</strong> draait op QUIC (in DevTools: <code>h3</code>).</li>
+          <li><strong>Connection ID &amp; Connectiemigratie:</strong> sessie blijft behouden bij netwerkwissel (bv.
+            Wi-Fi → 5G met nieuw IP). <em>TCP behoudt verbindingen, QUIC behoudt sessies.</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. DNS (Domain Name System — Les 04) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Hiërarchie (rechts → links):</strong> <code>.</code> (Root, 13 servers) → <strong>TLD</strong>
+            (<code>.be</code>) → <strong>SLD</strong> (<code>pxl</code>) → <strong>Subdomain/host</strong>
+            (<code>www</code>). Samen = <strong>FQDN</strong>.</li>
+          <li><strong>Serverrollen:</strong> <strong>Recursive Resolver</strong> (zoekt iteratief op &amp; cached) ·
+            <strong>Forwarder</strong> (stuurt door, géén zone-database) · <strong>Authoritative server</strong> (bezit
+            officiële zone-database).
+          </li>
+          <li><strong>Zones &amp; Poorten:</strong> Forward zone (naam → IP) · Reverse zone (IP → naam,
+            <code>PTR</code>). Lookup = <strong>UDP 53</strong> (groot = TCP 53). Zone transfer (<strong>AXFR</strong>
+            volledig / <strong>IXFR</strong> incrementeel) = <strong>TCP 53</strong>.
+          </li>
+          <li><strong>Records:</strong> <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>CNAME</code> (alias),
+            <code>MX</code> (mail), <code>NS</code> (authoritative NS), <code>TXT</code> (verificatie), <code>PTR</code>
+            (reverse), <code>SOA</code> (zone-basis + serial + standaard TTL).
+          </li>
+          <li><strong>Windows lookup-volgorde:</strong> Browser-cache → OS-cache + <code>hosts</code>-file
+            (<code>C:\Windows\System32\drivers\etc\hosts</code>) → Resolver → Root → TLD → Authoritative.</li>
+        </ul>
+        <div class="warn">
+          <strong>⚠️ Examenvalkuil TTL:</strong> De <strong>TTL telt af vanaf de bron (authoritative server)</strong>!
+          Als een ISP-resolver een record (TTL 3600s) 20 min geleden ophaalde, krijg jij nog <code>2400s</code>
+          resterende TTL.
+        </div>
+        <ul>
+          <li><strong>Security &amp; Publiek:</strong> <strong>DNSSEC</strong> (handtekeningen tegen spoofing) ·
+            <strong>DoT</strong> (TLS, poort <code>853</code>) · <strong>DoH</strong> (HTTPS, poort <code>443</code>) ·
+            <strong>Split-horizon</strong> (intern privé IP, extern publiek IP). Cloudflare: <code>1.1.1.1</code>
+            (standaard), <code>1.1.1.2</code> (malware), <code>1.1.1.3</code> (Family). Google: <code>8.8.8.8</code>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 3 -->
+    <section id="b3" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 3 — Routing, NAT, Wi-Fi &amp; Firewalls (32:03)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Examenvalkuilen bij routering NAT en firewalls"</em> — volledige oningekorte lesnotities van Les 05, 06 &amp; 07 (<code>audio/Networks_Blok3_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/Networks_Blok3_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. Routering, TTL & Traceroute (Les 05) <label class="check-label"><input type="checkbox"> Gekend</label>
+        </h2>
+        <ul>
+          <li><strong>Zelfde subnet:</strong> géén router. <strong>Ander subnet:</strong> via <strong>default
+              gateway</strong> (doel-MAC = MAC van gateway, maar doel-IP blijft einddoel).</li>
+          <li><strong>Gouden regel:</strong> <strong>IP-adressen blijven end-to-end gelijk</strong> (zonder NAT);
+            <strong>MAC-adressen veranderen bij elke hop (router)</strong>!
+          </li>
+          <li><strong>Routing table:</strong> Specifiekere route wint altijd van algemenere (<code>0.0.0.0/0</code> =
+            default route / gateway of last resort). Types: <strong>C</strong> (Connected), <strong>S</strong> (Static),
+            <strong>DAC</strong> (MikroTik: Dynamic Active Connected). Vergeet nooit de <strong>retourroute</strong>!
+          </li>
+          <li><strong>TTL &amp; <code>tracert</code>/<code>traceroute</code>:</strong> Elke router verlaagt TTL met 1.
+            Bij <code>TTL=0</code> → drop + <strong>ICMP Time Exceeded</strong> terug (voorkomt loops).
+            <code>tracert</code> stuurt met <code>TTL=1, 2, 3...</code> om elke hop te zien (<code>* * *</code> =
+            timeout of firewall <code>drop</code>).
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Thuisrouter, Private IP's, NAT & Wifi (Les 06) <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <ul>
+          <li><strong>Home router (5-in-1):</strong> Router + Switch + Access Point + DHCP + NAT/Firewall.</li>
+          <li><strong>Private IPv4 (RFC 1918 — niet routeerbaar op internet):</strong> <code>10.0.0.0/8</code> ·
+            <code>172.16.0.0/12</code> (<code>172.16–172.31</code>) · <code>192.168.0.0/16</code>.
+          </li>
+          <li><strong>NAT:</strong> <strong>Static NAT</strong> (1-op-1) · <strong>Dynamic NAT</strong> (pool) ·
+            <strong>PAT / Masquerading</strong> (veel clients delen 1 publiek WAN-IP via poortnummers; <em>socket =
+              IP:poort</em>) · <strong>DNAT / Port Forwarding</strong> (inkomende WAN-poort → interne server).
+          </li>
+          <li><strong>Wifi:</strong> <strong>2.4 GHz</strong> (groter bereik, trager; niet-overlappende kanalen:
+            <strong>1, 6, 11</strong>) vs. <strong>5 GHz</strong> (korter bereik, sneller). <strong>Channel
+              width:</strong> <code>20/40/80 MHz</code>. <strong>Security:</strong> <code>WPA3 Personal (SAE)</code> of
+            <code>WPA2</code>; vermijd <code>WEP</code>. <code>MAC-filtering</code> is te omzeilen via <strong>MAC
+              spoofing</strong>.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Firewalls, Chains & Stateful Filtering (Les 07) <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <ul>
+          <li><strong>5 Chains:</strong> <code>input</code> (voor router zelf), <code>output</code> (vanaf router zelf),
+            <code>forward</code> (door router heen), <code>srcnat</code> (uitgaand, <strong>ná</strong> routing +
+            forward), <code>dstnat</code> (inkomend port forwarding, <strong>vóór</strong> routing + forward).
+          </li>
+          <li><strong>Acties:</strong> <code>accept</code> (doorlaten), <code>drop</code> (stil weggooien,
+            <code>* * *</code>), <code>reject</code> (weigeren + foutmelding, <code>!X</code>).
+          </li>
+          <li><strong>Stateful Connection States:</strong> <code>new</code> (eerste pakket), <code>established</code>
+            (bestaande verbinding), <code>related</code> (helper-verbinding, bv. <strong>FTP Active mode data channel
+              poort 20</strong> bij control channel poort 21), <code>invalid</code> (ongeldig → droppen!).</li>
+          <li><strong>Standaard volgorde:</strong> 1) <code>established, related</code> accept → 2) <code>invalid</code>
+            drop → 3) gewenste <code>new</code> accept → 4) <strong>default drop</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Cisco IOS Essentie <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Modes:</strong> <code>&gt;</code> User EXEC → <code>enable</code> → <code>#</code> Privileged EXEC
+            → <code>conf t</code> → <code>(config)#</code> Global → <code>(config-if)#</code> Interface /
+            <code>(config-line)#</code> Line.
+          </li>
+          <li><strong>Geheugen:</strong> <code>RAM</code> = <code>running-config</code> | <code>NVRAM</code> =
+            <code>startup-config</code>. Opslaan: <code>copy running-config startup-config</code>. Wissen:
+            <code>erase startup-config</code> + <code>reload</code>.
+          </li>
+          <li><strong>Basis:</strong> <code>hostname R1</code> · <code>enable secret ...</code> ·
+            <code>service password-encryption</code> · <code>banner motd "..."</code>
+          </li>
+          <li><strong>Interfaces:</strong> <code>interface g0/0/1</code> →
+            <code>ip address &lt;ip&gt; &lt;mask&gt;</code> → <strong><code>no shutdown</code></strong> (standaard
+            <em>administratively down</em>!).
+          </li>
+          <li><strong>Switch management:</strong> <code>interface vlan 1</code> + IP + <code>no shutdown</code>, en in
+            global config: <code>ip default-gateway &lt;router-ip&gt;</code>.</li>
+          <li><strong>Routes:</strong> <code>ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop&gt;</code> | Default:
+            <code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code>.
+          </li>
+          <li><strong>SSH:</strong> <code>ip domain-name ...</code> → <code>username admin secret ...</code> →
+            <code>crypto key generate rsa</code> → <code>ip ssh version 2</code> → op <code>line vty 0 15</code>:
+            <code>login local</code> + <code>transport input ssh</code>.
+          </li>
+          <li><strong>Verificatie &amp; Tips:</strong> <code>show ip interface brief</code>, <code>show ip route</code>,
+            <code>show running-config</code>. Afkorten mag enkel als het <strong>uniek</strong> is (<code>conf t</code>
+            ✅, <code>con t</code> ❌).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 4 -->
+    <section id="b4" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 4 &amp; 5 — Subnetting, VLSM &amp; Cisco IOS (24:41)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Cisco CLI subnetting en VLSM-logica"</em> — volledige oningekorte lesnotities (<code>audio/Networks_Blok4_5_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/Networks_Blok4_5_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. De Onmisbare Spiektabel (Laatste Octet) <label class="check-label"><input type="checkbox"> Uit het
+            hoofd!</label></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Prefix</th>
+              <th>Laatste octet mask</th>
+              <th>Hostbits (h)</th>
+              <th>Totaal IP's (2<sup>h</sup> = Magic Number)</th>
+              <th>Bruikbare hosts (2<sup>h</sup> - 2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>/24</strong></td>
+              <td>.0</td>
+              <td>8</td>
+              <td>256</td>
+              <td>254</td>
+            </tr>
+            <tr>
+              <td><strong>/25</strong></td>
+              <td>.128</td>
+              <td>7</td>
+              <td>128</td>
+              <td>126</td>
+            </tr>
+            <tr>
+              <td><strong>/26</strong></td>
+              <td>.192</td>
+              <td>6</td>
+              <td>64</td>
+              <td>62</td>
+            </tr>
+            <tr>
+              <td><strong>/27</strong></td>
+              <td>.224</td>
+              <td>5</td>
+              <td>32</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td><strong>/28</strong></td>
+              <td>.240</td>
+              <td>4</td>
+              <td>16</td>
+              <td>14</td>
+            </tr>
+            <tr>
+              <td><strong>/29</strong></td>
+              <td>.248</td>
+              <td>3</td>
+              <td>8</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td><strong>/30</strong></td>
+              <td>.252</td>
+              <td>2</td>
+              <td>4</td>
+              <td><strong>2</strong> (routerlink)</td>
+            </tr>
+            <tr>
+              <td><strong>/31</strong></td>
+              <td>.254</td>
+              <td>1</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><strong>/32</strong></td>
+              <td>.255</td>
+              <td>0</td>
+              <td>1</td>
+              <td>1 hostroute</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>2. Formules, Magic Number & VLSM-stappenplan <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <ul>
+          <li><strong>Aantal subnets:</strong> <code>2<sup>n</sup></code> (n = bijgeleende bits). <em>7 subnets nodig?
+              Kies 2<sup>3</sup> = 8 (1 reserve).</em></li>
+          <li><strong>Bruikbare hosts:</strong> <code>2<sup>h</sup> - 2</code> (h = resterende hostbits; min
+            netwerkadres en broadcast).</li>
+          <li><strong>Magic Number:</strong> <code>256 - subnetmask in dat octet</code> (= spronggrootte tussen
+            subnetten). Netwerkadres is altijd <strong>even</strong>, broadcastadres altijd <strong>oneven</strong>
+            (behalve /31, /32).</li>
+        </ul>
+        <div class="tip">
+          <strong>🚀 VLSM in 4 stappen:</strong><br>
+          1. Sorteer <strong>ALTIJD van GROOT naar KLEIN</strong> (meeste hosts eerst, <code>/30</code> routerlinks
+          laatst).<br>
+          2. Kies per netwerk de kleinste <code>h</code> met <code>2<sup>h</sup> - 2 ≥ benodigde hosts</code>.<br>
+          3. Bepaal prefix (<code>32 - h</code>), masker en Magic Number.<br>
+          4. Elk volgend subnet start <strong>aansluitend</strong> direct ná het broadcastadres van het vorige subnet
+          (<code>+1</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOK 5: PACKET TRACER & CISCO IOS -->
+    <section id="b5" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 4 &amp; 5 — Subnetting, VLSM &amp; Cisco IOS (24:41)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Cisco CLI subnetting en VLSM-logica"</em> — volledige oningekorte lesnotities (<code>audio/Networks_Blok4_5_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/Networks_Blok4_5_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. Packet Tracer Basis: Kabels &amp; Valkuilen <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Verbinding</th>
+              <th>Kabeltype in Packet Tracer</th>
+              <th>Opmerking</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PC/Laptop ↔ Switch · Switch ↔ Router</td>
+              <td><strong>Copper Straight-Through</strong> (volle zwarte lijn)</td>
+              <td>Standaard bij ongelijke toestellen.</td>
+            </tr>
+            <tr>
+              <td>Router ↔ Router · PC ↔ PC · Switch ↔ Switch</td>
+              <td><strong>Copper Cross-Over</strong> (stippellijn)</td>
+              <td>Bij gelijke toestellen (of moderne Auto-MDIX, maar op examen kies je Cross-Over!).</td>
+            </tr>
+            <tr>
+              <td>PC (RS232) ↔ Router/Switch (Console)</td>
+              <td><strong>Console-kabel</strong> (lichtblauw)</td>
+              <td>Openen via <em>Desktop → Terminal</em> (9600 baud).</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="warn">
+          <strong>⚠️ Top-4 Packet Tracer fouten op het examen:</strong><br>
+          1. <strong>Rode driehoekjes op routerpoorten:</strong> Routerinterfaces staan standaard uit → vergeet nooit
+          <code>no shutdown</code>!<br>
+          2. <strong>Vergeten op te slaan:</strong> Na configuratie altijd
+          <code>copy running-config startup-config</code> uitvoeren (anders ben je alles kwijt na
+          <code>reload</code>).<br>
+          3. <strong>Switch niet bereikbaar vanuit ander subnet:</strong> Je gaf <code>interface vlan 1</code> een IP,
+          maar vergat <code>ip default-gateway &lt;router-ip&gt;</code>.<br>
+          4. <strong>Ping werkt maar heen (of Timeout):</strong> Op een tweede router de <strong>retourroute</strong>
+          vergeten terug naar het eerste LAN!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Volledige Cisco IOS Commandolijst (Zelfstudie) <label class="check-label"><input type="checkbox">
+            Gekend</label></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Categorie</th>
+              <th>Commando</th>
+              <th>Betekenis / Doel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modes</strong></td>
+              <td><code>enable</code> · <code>configure terminal</code> (<code>conf t</code>) · <code>exit</code> ·
+                <code>end</code>
+              </td>
+              <td>User (<code>&gt;</code>) → Privileged (<code>#</code>) → Global (<code>(config)#</code>) → 1 stap
+                terug / naar <code>#</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Help &amp; Sneltoetsen</strong></td>
+              <td><code>?</code> · <code>Tab</code> · <code>Pijl omhoog</code> · <code>Ctrl+Shift+6</code></td>
+              <td>Context-help (<code>show ?</code> of <code>con?</code>), aanvullen, history, actie afbreken (niet in
+                PT).</td>
+            </tr>
+            <tr>
+              <td><strong>Basis &amp; Wachtwoorden</strong></td>
+              <td>
+                <code>hostname R1</code><br><code>enable secret class</code><br><code>service password-encryption</code><br><code>banner motd "Tekst"</code>
+              </td>
+              <td>Naam instellen · versleuteld EXEC-wachtwoord · alle plaintext wachtwoorden versleutelen ·
+                login-waarschuwing.</td>
+            </tr>
+            <tr>
+              <td><strong>Console &amp; VTY (Telnet)</strong></td>
+              <td><code>line console 0</code> → <code>password cisco</code> →
+                <code>login</code><br><code>line vty 0 15</code> → <code>password cisco</code> → <code>login</code>
+              </td>
+              <td>Wachtwoord op fysieke consolepoort · wachtwoord op virtuele remote lijnen (router vaak
+                <code>0 4</code>, switch <code>0 15</code>).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>SSH (Aanbevolen!)</strong></td>
+              <td>
+                <code>ip domain-name edu.local</code><br><code>username admin secret Str0ngP@ss</code><br><code>crypto key generate rsa general-keys modulus 2048</code><br><code>ip ssh version 2</code><br><code>line vty 0 15</code>
+                → <code>login local</code> → <code>transport input ssh</code>
+              </td>
+              <td>Domeinnaam + lokale user + RSA-sleutel + SSHv2 + VTY enkel via SSH en lokale login (blokkeert Telnet).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Switch Management</strong></td>
+              <td><code>interface vlan 1</code> → <code>ip address 192.168.10.2 255.255.255.0</code> →
+                <code>no shutdown</code><br><code>ip default-gateway 192.168.10.1</code>
+              </td>
+              <td>SVI-IP voor remote beheer van de switch + gateway (in Global Config!).</td>
+            </tr>
+            <tr>
+              <td><strong>Router Interfaces</strong></td>
+              <td>
+                <code>interface g0/0/1</code><br><code>description Link to R2</code><br><code>ip address 192.168.10.1 255.255.255.0</code><br><code>no shutdown</code>
+              </td>
+              <td>Interface kiezen, beschrijving toevoegen, IP + masker instellen en poort activeren.</td>
+            </tr>
+            <tr>
+              <td><strong>Routering</strong></td>
+              <td>
+                <code>ip route 192.168.2.0 255.255.255.0 10.0.0.2</code><br><code>ip route 0.0.0.0 0.0.0.0 10.0.0.10</code>
+              </td>
+              <td>Static route naar doelnetwerk via next-hop · Default route (Gateway of last resort).</td>
+            </tr>
+            <tr>
+              <td><strong>Verificatie</strong></td>
+              <td><code>show running-config</code> ·
+                <code>show startup-config</code><br><code>show ip interface brief</code> ·
+                <code>show ip route</code><br><code>show interfaces</code> · <code>show mac-address-table</code>
+              </td>
+              <td>RAM-config · NVRAM-config · snelle IP + up/down status · routetabel · L1/L2 details · switch
+                MAC-tabel.</td>
+            </tr>
+            <tr>
+              <td><strong>Opslaan &amp; Reset</strong></td>
+              <td><code>copy running-config startup-config</code><br><code>erase startup-config</code> ·
+                <code>reload</code>
+              </td>
+              <td>Config opslaan naar NVRAM · NVRAM wissen · toestel herstarten.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Overzicht van alle Packet Tracer-opstellingen in de cursus <label class="check-label"><input
+              type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Les 01 (APIPA):</strong> 2 laptops zonder DHCP krijgen <code>169.254.x.x</code> → kunnen wel
+            lokaal pingen.</li>
+          <li><strong>Les 02 (Statisch IP):</strong> Handmatig IP + masker instellen; testen met
+            <code>Test-NetConnection</code> en HTTP.
+          </li>
+          <li><strong>Les 03 (ARP &amp; MAC-tabel):</strong> 4 laptops op 1 switch; in <em>Simulation Mode</em> volgen
+            hoe ARP-broadcast de switch-tabel vult (<code>show mac-address-table</code>) en hoe ICMP daarna unicast
+            verloopt.</li>
+          <li><strong>Les 04 (DHCP + DNS + HTTP):</strong> 3 servers (<code>DHCP</code>, <code>DNS</code>,
+            <code>Web</code>); clients krijgen IP+DNS via DORA, lossen <code>www.pxl.be</code> op via UDP 53, en openen
+            site via TCP 80.
+          </li>
+          <li><strong>Les 05 (1-Router &amp; 2-Routers):</strong> 2 LAN's verbonden via 1 router (geen static routes
+            nodig, enkel <code>C</code>-routes) of 2 routers met een <code>/30</code> linknet + <strong>static routes in
+              beide richtingen</strong>.</li>
+          <li><strong>Les 06 (Thuisrouter &amp; NAT):</strong> <code>LANWEB</code> achter Home Router, <code>ISP</code>
+            (DHCP+DNS) en <code>WANWEB</code> op internet; uitgaande PAT/SNAT en inkomende Port Forwarding (DNAT)
+            testen.</li>
+          <li><strong>Zelfstudie (PC–SW–R1–SW–PC):</strong> Volledige configuratie van router + 2 switches (VLAN 1 +
+            default gateway + SSH + beveiliging).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Oefeningen Packet Tracer &amp; Cisco IOS (Test jezelf!)</h2>
+
+        <h3>Oefening A — Routerinterface &amp; Static Route</h3>
+        <p><strong>Situatie:</strong> <code>R1</code> is via <code>G0/0</code> verbonden met LAN A
+          (<code>192.168.10.0/24</code>, gateway <code>.1</code>) en via <code>G0/1</code> met <code>R2</code> op een
+          <code>/30</code> linknet <code>10.0.0.0/30</code> (<code>R1 = .1</code>, <code>R2 = .2</code>). Achter
+          <code>R2</code> hangt LAN B (<code>172.16.50.0/24</code>).<br>
+          <strong>Opdracht:</strong> Schrijf alle IOS-commando's op <code>R1</code> (vanaf <code>Router&gt;</code>) om
+          de hostname, beide interfaces en de static route naar LAN B in te stellen én op te slaan.
+        </p>
+        <details style="margin-top:8px; cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik om de oplossing te bekijken</summary>
+          <pre
+            style="background:#0b1220; color:#7dd3fc; padding:12px; border-radius:8px; overflow-x:auto; margin-top:8px;">Router&gt; enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface g0/1
+R1(config-if)# ip address 10.0.0.1 255.255.255.252
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# ip route 172.16.50.0 255.255.255.0 10.0.0.2
+R1(config)# end
+R1# copy running-config startup-config</pre>
+        </details>
+
+        <h3>Oefening B — Switch Remote Management + SSH</h3>
+        <p><strong>Opdracht:</strong> Configureer switch <code>SW1</code> in netwerk <code>192.168.10.0/24</code>
+          (gateway <code>192.168.10.1</code>) zodat je hem vanaf een ander subnet veilig kunt beheren via
+          <strong>SSHv2</strong> op IP <code>192.168.10.2</code> (gebruiker <code>admin</code>, wachtwoord
+          <code>Pxl2026!</code>, domein <code>pxl.local</code>).
+        </p>
+        <details style="margin-top:8px; cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik om de oplossing te bekijken</summary>
+          <pre
+            style="background:#0b1220; color:#7dd3fc; padding:12px; border-radius:8px; overflow-x:auto; margin-top:8px;">Switch&gt; enable
+Switch# conf t
+Switch(config)# hostname SW1
+SW1(config)# interface vlan 1
+SW1(config-if)# ip address 192.168.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+SW1(config)# ip default-gateway 192.168.10.1
+SW1(config)# ip domain-name pxl.local
+SW1(config)# username admin secret Pxl2026!
+SW1(config)# crypto key generate rsa general-keys modulus 2048
+SW1(config)# ip ssh version 2
+SW1(config)# line vty 0 15
+SW1(config-line)# login local
+SW1(config-line)# transport input ssh
+SW1(config-line)# end
+SW1# copy running-config startup-config</pre>
+        </details>
+
+        <h3>Oefening C — Snelle Troubleshooting (wat is er fout?)</h3>
+        <ul>
+          <li>1. Je typt <code>R1# con t</code> en krijgt <code>% Ambiguous command: "con t"</code>. Waarom?</li>
+          <li>2. Na een stroomuitval is je volledige routerconfig verdwenen. Wat ben je vergeten?</li>
+          <li>3. <code>PC-L</code> (<code>192.168.1.10/24</code>) kan <code>R1</code> pingen, maar <code>PC-R</code>
+            (<code>10.0.1.10/24</code>) achter <code>R2</code> niet. Op <code>R1</code> staat
+            <code>ip route 10.0.1.0 255.255.255.0 172.16.9.86</code>. Wat ontbreekt er?
+          </li>
+        </ul>
+        <details style="margin-top:8px; cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik om de antwoorden te bekijken</summary>
+          <ul>
+            <li><strong>1.</strong> <code>con</code> is niet uniek (kan zowel <code>configure</code> als
+              <code>connect</code> zijn). Gebruik minstens <code>conf t</code>.
+            </li>
+            <li><strong>2.</strong> Vergeten op te slaan van RAM naar NVRAM met
+              <code>copy running-config startup-config</code>.
+            </li>
+            <li><strong>3.</strong> De <strong>retourroute op R2</strong> terug naar <code>192.168.1.0/24</code>
+              (<code>ip route 192.168.1.0 255.255.255.0 172.16.9.85</code>).</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>5. Extra Praktijkcommando's &amp; Wireshark-filters (uit Labo's &amp; Challenges) <label
+            class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool / Categorie</th>
+              <th>Commando of Filter</th>
+              <th>Wat doet het?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Windows PowerShell</strong></td>
+              <td>
+                <code>Get-NetIPInterface -AddressFamily IPv4</code><br><code>Get-NetIPConfiguration</code><br><code>Get-NetIPAddress -AddressFamily IPv4</code><br><code>Get-DnsClientServerAddress -AddressFamily IPv4</code>
+              </td>
+              <td>Interfaces &amp; DHCP-status · IP/gateway/DNS-overzicht · IPv4-adressen + <code>PrefixOrigin</code> ·
+                geconfigureerde DNS-servers.</td>
+            </tr>
+            <tr>
+              <td><strong>Windows DNS &amp; ARP</strong></td>
+              <td><code>ipconfig /displaydns</code> (of
+                <code>Get-DnsClientCache</code>)<br><code>ipconfig /flushdns</code> (of
+                <code>Clear-DnsClientCache</code>)<br><code>arp -a</code> ·
+                <code>arp -d &lt;IP&gt;</code><br><code>route print</code>
+              </td>
+              <td>Lokale DNS-cache bekijken · DNS-cache legen · ARP-cache bekijken / entry wissen · Windows routetabel
+                tonen.</td>
+            </tr>
+            <tr>
+              <td><strong>DNS Queries &amp; Zone</strong></td>
+              <td>
+                <code>nslookup -type=mx google.com</code><br><code>nslookup &lt;domein&gt; 1.1.1.2</code><br><code>Resolve-DnsName -Name ... -Server ...</code><br><code>1.168.192.in-addr.arpa.</code>
+              </td>
+              <td>MX-record opvragen · specifieke DNS-server bevragen · PowerShell DNS-lookup · Reverse zone-naam voor
+                <code>192.168.1.0/24</code> (octets omgedraaid!).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Wireshark Filters</strong></td>
+              <td><code>arp</code> · <code>quic</code> · <code>http</code> ·
+                <code>dns</code><br><code>tcp.port == 80</code> · <code>udp.port == 53</code> ·
+                <code>udp.port == 443</code><br><code>ip.addr == 193.190.154.242</code><br><code>dns.qry.name == "www.github.com"</code><br><code>dns.flags.authoritative == 1</code>
+                · <code>dns.qry.type == 12</code>
+              </td>
+              <td>Protocolfilter · poortfilter · IP-filter · specifieke DNS-query · authoritative antwoord · PTR-query
+                (type 12). <em>(Tip: rechtsklik → Follow → TCP Stream.)</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

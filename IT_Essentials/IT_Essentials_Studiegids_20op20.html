@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Essentials — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #134e4a);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 28px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner { max-width: 1050px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(52,211,153,0.35);
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #022c22; border-color: var(--accent); }
+    main { max-width: 1050px; margin: 24px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #0b1220;
+      color: #6ee7b7;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.9em;
+    }
+    .tip, .warn { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 0.94rem; }
+    .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #fef3c7; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    .check-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; color: var(--green); font-weight: 500; cursor: pointer;
+    }
+    .check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>💻 IT Essentials <span class="badge">Doel: 20/20 (min. 16/20)</span></h1>
+      <p class="subtitle">Alle 8 hoofdstukken (Hardware, OS &amp; Docker, Netwerken &amp; Cloud, Programmeren &amp; Big O, AI, Verantwoorde IT, Softwareontwikkeling).</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('i1', this)">🖥️ Blok 1: Basis &amp; Hardware/CPU (H1–2)</button>
+        <button class="tab-btn" onclick="showTab('i2', this)">⚙️ Blok 2: OS, Docker &amp; Cloud (H3–4)</button>
+        <button class="tab-btn" onclick="showTab('i3', this)">🧮 Blok 3: Programmeren, Big O &amp; Data (H5)</button>
+        <button class="tab-btn" onclick="showTab('i4', this)">🤖 Blok 4: AI, Security, Ethiek &amp; Agile (H6–8)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+      <h2>🎙️ NotebookLM Podcast: IT Essentials (Compleet — H1 t/m H8)</h2>
+      <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"De ultieme cheatcode voor IT Essentials"</em> (19:01) — blijft zichtbaar bij het wisselen tussen alle blokken (<code>audio/IT_Essentials_Compleet_Podcast.m4a</code>).</p>
+      <audio controls style="width:100%; outline:none;">
+        <source src="./audio/IT_Essentials_Compleet_Podcast.m4a" type="audio/mp4" />
+        Je browser ondersteunt geen audio-element.
+      </audio>
+    </div>
+
+    <!-- BLOK 1 -->
+    <section id="i1" class="panel active">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 1 — Basis, Hardware &amp; CPU (16:22)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Computerhardware op het laagste niveau"</em> (<code>audio/IT_Blok1_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/IT_Blok1_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. De Computerlagen, Moederbord &amp; Hardware (H1 &amp; H2) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>3 lagen:</strong> <strong>Hardware</strong> (fysiek) → <strong>Besturingssysteem (OS)</strong> (beheert hardware) → <strong>Software &amp; apps</strong> (systeemsoftware vs. applicatiesoftware).</li>
+          <li><strong>De Grote Drie:</strong> <strong>CPU</strong> (brein, voert instructies uit) · <strong>RAM</strong> (snel, <strong>vluchtig</strong> werkgeheugen) · <strong>I/O</strong> (invoer/uitvoer), verbonden via de <strong>systeembus</strong>. (<strong>ROM</strong> = niet-vluchtig, voor opstartcode).</li>
+          <li><strong>Moederbord:</strong> poorten (<code>USB</code>, <code>HDMI</code>, <code>Thunderbolt</code>), sleuven (<code>CPU-socket</code>, <code>RAM</code>, <code>PCIe</code> voor GPU, <code>M.2</code> voor NVMe SSD) en de <strong>chipset</strong> (verkeersregelaar voor USB/audio/opslag).</li>
+          <li><strong>CPU vs. GPU:</strong> CPU = weinig (4–16) krachtige kernen voor opeenvolgende taken (let op <strong>IPC</strong>, kloksnelheid, L1/L2/L3-cache, <strong>TDP</strong> in watt). GPU = duizenden eenvoudige kernen voor <strong>parallel</strong> werk (graphics, 3D, AI/ML) met eigen <strong>VRAM</strong>.</li>
+          <li><strong>Opslaghiërarchie (snel/duur → traag/goedkoop):</strong> 1. <strong>CPU-registers</strong> (1 cyclus) → 2. <strong>L1/L2/L3-cache</strong> (temporale &amp; ruimtelijke lokaliteit; <em>cache-hit vs. cache-miss</em>) → 3. <strong>RAM</strong> → 4. <strong>Secundaire opslag</strong> (niet-vluchtig: <code>HDD</code> magnetisch, <code>SSD</code> flash, <code>NVMe SSD</code> via M.2 rechtstreeks op CPU).</li>
+          <li><strong>SoC (System-on-Chip):</strong> in smartphones/tablets zitten CPU, GPU, Wi-Fi en geheugen samen op 1 chip.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Bits, Tekencodering, Getallen &amp; Logische Poorten (H2) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Bit &amp; Byte:</strong> 1 transistor = 1 bit (0/1). 8 bits = 1 byte (0–255). <em>Een reeks bits heeft geen inherente betekenis — de context bepaalt of het een getal, tekst of pixel is.</em></li>
+          <li><strong>ASCII → Unicode → UTF-8:</strong> ASCII = 7-bit (128 tekens). Unicode geeft elk teken een codepunt (bv. <code>U+0041</code> = A). <strong>UTF-8</strong> is dominant: ASCII-tekens nemen 1 byte, speciale tekens 2–4 bytes (bv. <code>café</code> = 4 tekens, maar <strong>5 bytes</strong>!).</li>
+          <li><strong>Hexadecimaal:</strong> grondtal 16 (<code>0–9</code>, <code>A=10 .. F=15</code>).</li>
+          <li><strong>Signed getallen (Two's Complement):</strong> MSB = tekenbit (<code>0</code> = +, <code>1</code> = -). Negatief maken: <strong>draai elke bit om en tel 1 op</strong>. Overflow: <code>127 + 1</code> in signed 8-bit wikkelt rond naar <code>-128</code>.</li>
+          <li><strong>Floating point (kommagetallen):</strong> ⚠️ <strong>Gebruik nooit floats voor geld</strong> en <strong>vergelijk floats nooit met <code>==</code></strong> (wegens binaire afrondingsfouten).</li>
+          <li><strong>ALU &amp; Logische Poorten:</strong>
+            <ul>
+              <li><code>AND</code> (1 als beide 1) · <code>OR</code> (1 als minstens één 1) · <code>XOR</code> (1 als ze verschillen) · <code>NOT</code> (omkeren) · <code>&lt;&lt; 1</code> (×2) · <code>&gt;&gt; 1</code> (÷2).</li>
+              <li><strong>NAND</strong> = universele poort (elke andere poort kan uit alleen NAND gebouwd worden).</li>
+              <li><strong>Half adder:</strong> 1-bits opteller met <code>XOR</code> (som) + <code>AND</code> (carry/overdracht). <strong>Full adder:</strong> accepteert ook een inkomende carry.</li>
+              <li><strong>Bitmasker:</strong> gebruik <code>AND</code> met een masker (bv. permissies testen).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. CPU-architectuur, Von Neumann &amp; ISA (H2) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Von Neumann-architectuur (Stored-Program Concept):</strong> programma-instructies én data staan samen in hetzelfde RAM. <strong>Von Neumann-bottleneck:</strong> CPU kan niet tegelijk instructie en data over dezelfde bus halen (opgelost met gesplitste L1-caches).</li>
+          <li><strong>CPU-onderdelen:</strong> <strong>Datapad</strong> (Registers + ALU) + <strong>Control Unit (CU)</strong> (leest opcode, stuurt controlesignalen).</li>
+          <li><strong>Speciale registers:</strong> <strong>PC</strong> (Program Counter = adres volgende instructie), <strong>IR</strong> (Instructieregister = huidige instructie), <strong>SP</strong> (Stack Pointer = top call stack).</li>
+          <li><strong>Instructiecyclus:</strong> <strong>Fetch</strong> (ophalen) → <strong>Decode</strong> (decoderen) → <strong>Execute</strong> (uitvoeren) → <strong>Writeback</strong> (resultaat wegschrijven).</li>
+          <li><strong>Interrupts vs. Polling:</strong> Interrupt = hardware geeft signaal aan CPU → CPU springt naar <em>interrupt handler</em> (efficiënt!). Polling = CPU checkt continu in een lus (verspilt CPU).</li>
+          <li><strong>ISA (CISC vs. RISC):</strong> <strong>CISC</strong> (x86/x86-64, desktop/laptop, variabele instructielengte, register-geheugen) vs. <strong>RISC</strong> (ARM/RISC-V, smartphones/tablets, vaste instructielengte, <strong>Load-Store</strong>: ALU werkt alleen op registers).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 2 -->
+    <section id="i2" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 2 — OS, Docker &amp; Cloud (19:03)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Van Kernel tot Docker en Cloud"</em> (<code>audio/IT_Blok2_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/IT_Blok2_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. Kernel, Beschermingsringen, Processen &amp; Geheugen (H3) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>3 taken van de kernel:</strong> 1) CPU-tijd verdelen (voorkomen dat programma's elkaar uithongeren) · 2) Geheugen isoleren · 3) Hardware aansturen via <strong>drivers</strong>.</li>
+          <li><strong>Beschermingsringen:</strong> <strong>Ring 0</strong> = Kernelruimte (onbeperkte hardware-toegang) · <strong>Ring 3</strong> = Gebruikersruimte (beperkt; apps moeten via een <strong>systeemaanroep / syscall</strong> aan de kernel vragen).</li>
+          <li><strong>Processen &amp; PCB (Process Control Block):</strong> bewaart PC, registers, geheugenkaart, open bestanden. <strong>Contextwissel</strong> = registers opslaan/herstellen bij wisselen van proces. 3 toestanden: <strong>Actief</strong>, <strong>Gereed</strong>, <strong>Geblokkeerd</strong>.</li>
+          <li><strong>Achtergrondprocessen:</strong> Windows = <strong>Services</strong> · Linux = <strong>Daemons</strong> (eindigen vaak op <code>d</code>, bv. <code>sshd</code>, <code>systemd</code>).</li>
+          <li><strong>Bestandssystemen:</strong> Windows = <strong>NTFS</strong> (stationsletters <code>C:\</code>, ACL's) · Linux = <strong>ext4</strong> (één boom vanaf <code>/</code>, <code>rwx</code> voor User/Group/Other).</li>
+          <li><strong>CLI naast elkaar:</strong> <code>pwd</code> = <code>Get-Location</code> · <code>ls</code> = <code>Get-ChildItem</code> · <code>touch</code> = <code>New-Item -ItemType File</code> · <code>cat</code> = <code>Get-Content</code> · <code>rm</code> = <code>Remove-Item</code> (geen Prullenbak!).</li>
+          <li><strong>Virtueel geheugen:</strong> Elk proces heeft eigen virtuele adresruimte, verdeeld in 4 KB <strong>pages</strong>. De <strong>MMU</strong> (Memory Management Unit) vertaalt virtueel → fysiek RAM (zorgt voor isolatie).</li>
+          <li><strong>Kernel-architectuur:</strong> Linux = <strong>Monolithische kernel</strong> (alles in Ring 0, <code>fork()</code>) · Windows NT = <strong>Hybride kernel</strong> (met HAL, <code>CreateProcess()</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Virtualisatie: VM vs. WSL2 vs. Docker (H3) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead><tr><th>Kenmerk</th><th>VM (VirtualBox/VMware)</th><th>WSL2</th><th>Docker-container</th></tr></thead>
+          <tbody>
+            <tr><td>Wat geïsoleerd?</td><td>Volledige hardware (hypervisor)</td><td>Alleen kernel, deelt hardware</td><td>Eén proces + dependencies (namespaces/cgroups)</td></tr>
+            <tr><td>Eigen kernel?</td><td>Ja (gast-OS)</td><td>Ja (echte Linux-kernel)</td><td><strong>Nee</strong> (deelt host-kernel)</td></tr>
+            <tr><td>Opstarttijd &amp; grootte</td><td>Minuten · 10–30 GB</td><td>Seconden · paar GB</td><td><strong>Milliseconden</strong> · megabytes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Netwerken, HTTP, Cloud &amp; Schaalbaarheid (H4) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>IPv4 (32-bit, ~4,3 miljard) vs. IPv6 (128-bit, hex):</strong> Publiek IP (ISP, routeerbaar) vs. Privé IP (LAN, <code>192.168.x.x</code>, <code>10.x.x.x</code>) verbonden via <strong>NAT</strong>.</li>
+          <li><strong>HTTP-werkwoorden:</strong> <code>GET</code> (ophalen) · <code>POST</code> (indienen/aanmaken) · <code>PUT</code> (bijwerken/vervangen) · <code>DELETE</code> (verwijderen).</li>
+          <li><strong>HTTP-statuscodes:</strong> <code>2xx</code> Succes (<code>200 OK</code>, <code>201 Created</code>) · <code>3xx</code> Omleiding (<code>301</code>) · <code>4xx</code> Clientfout (<code>400</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>) · <code>5xx</code> Serverfout (<code>500</code>, <code>503</code>).</li>
+          <li><strong>HTTP-versies:</strong> <code>HTTP/1.1</code> (tekst) → <code>HTTP/2</code> (binair, multiplexing) → <code>HTTP/3</code> (over <strong>QUIC/UDP</strong>, geen <em>head-of-line blocking</em>!).</li>
+          <li><strong>Cloud-servicemodellen:</strong>
+            <ul>
+              <li><strong>IaaS</strong> (Infrastructure): provider beheert hardware; jij beheert OS + apps (bv. AWS EC2).</li>
+              <li><strong>PaaS</strong> (Platform): provider beheert hardware + OS/runtime; jij beheert alleen code + data (bv. Azure App Service).</li>
+              <li><strong>SaaS</strong> (Software): provider beheert alles; jij gebruikt via browser (bv. Google Workspace, Slack).</li>
+            </ul>
+          </li>
+          <li><strong>Schaalbaarheid:</strong> <strong>Load balancer</strong> (verdeelt verkeer = <em>horizontale schaling</em>) + <strong>CDN</strong> (Content Delivery Network: cached statische bestanden dicht bij gebruiker).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 3 -->
+    <section id="i3" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 3 — Programmeren, Big O &amp; Datastructuren (28:31)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Big O datastructuren en algoritmen"</em> (<code>audio/IT_Blok3_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/IT_Blok3_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. Programmeertalen, Runtimes &amp; Turing Completeness (H5) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead><tr><th>Vertaalpad</th><th>Talen</th><th>Snelheid</th><th>Kenmerk</th></tr></thead>
+          <tbody>
+            <tr><td>Gecompileerd</td><td>C, C++, Rust</td><td>Snelst</td><td>Direct naar machinecode; opnieuw compileren per OS.</td></tr>
+            <tr><td>Geïnterpreteerd</td><td>Python (CPython), JS, PHP</td><td>Trager</td><td>Regel per regel uitgevoerd; hoge flexibiliteit.</td></tr>
+            <tr><td>Hybride</td><td>Java (JVM), C# (CLR)</td><td>Snel (JIT)</td><td>Compileert naar bytecode → runtime (JIT) voert uit (<em>portable</em>).</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Paradigma's:</strong> <strong>Imperatief</strong> (stappen in volgorde, C) · <strong>Objectgeoriënteerd</strong> (klassen &amp; objecten, Java/C#) · <strong>Functioneel</strong> (wiskundige functies).</li>
+          <li><strong>Turing complete:</strong> een taal die informatie kan opslaan (variabelen), beslissingen kan nemen (<code>if-else</code>) en instructies kan herhalen (lussen/recursie).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Big O-notatie &amp; De 7 Datastructuren (H5) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <div class="tip">
+          <strong>Big O (groeisnelheid — constante factoren &amp; lagere termen negeren!):</strong><br>
+          <code>O(1)</code> Constant (array-index, hash lookup) &lt; <code>O(log n)</code> Logaritmisch (binair zoeken) &lt; <code>O(n)</code> Lineair (1 lus) &lt; <code>O(n log n)</code> Merge/Quick Sort &lt; <code>O(n²)</code> Kwadratisch (geneste lus, Bubble Sort) &lt; <code>O(2ⁿ) / O(n!)</code> Exponentieel/Factorieel (TSP brute-force).
+        </div>
+        <table>
+          <thead><tr><th>Datastructuur</th><th>Index / Lookup</th><th>Invoegen / Verwijderen</th><th>Kernprincipe &amp; Gebruik</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Statische Array</strong></td><td>Index: <code>O(1)</code></td><td><code>O(n)</code> (opschuiven)</td><td>Aaneengesloten geheugen, vaste grootte (12 maanden).</td></tr>
+            <tr><td><strong>Dynamische Array (List)</strong></td><td>Index: <code>O(1)</code></td><td>Eind: <code>O(1)*</code> · Midden: <code>O(n)</code></td><td>Verdubbelt capaciteit bij vol (<em>resize penalty</em>).</td></tr>
+            <tr><td><strong>Stack</strong></td><td>Geen (top: <code>O(1)</code>)</td><td><code>Push/Pop/Peek</code>: <code>O(1)</code></td><td><strong>LIFO</strong> (Last-In, First-Out): Undo/Redo, Call Stack, haakjes checken.</td></tr>
+            <tr><td><strong>Queue</strong></td><td>Geen (front: <code>O(1)</code>)</td><td><code>Enqueue/Dequeue</code>: <code>O(1)</code></td><td><strong>FIFO</strong> (First-In, First-Out): print spooler, taakwachtrij.</td></tr>
+            <tr><td><strong>Dictionary / Map</strong></td><td>Sleutel: <code>O(1)</code> gem.</td><td><code>O(1)</code> gem.</td><td>Key-Value via <strong>hashfunctie → bucket</strong> (collisions opgevangen via keten/lijst; rehashing bij vol).</td></tr>
+            <tr><td><strong>HashSet</strong></td><td><code>contains</code>: <code>O(1)</code></td><td><code>O(1)</code> gem.</td><td>Alleen unieke waarden (geen duplicaten), ongeordend.</td></tr>
+            <tr><td><strong>Graph</strong></td><td>BFS/DFS: <code>O(V+E)</code></td><td>—</td><td>Knopen (<em>nodes/vertices</em>) + kanten (<em>edges</em>), gericht/ongericht, gewogen. GPS, sociale netwerken.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Algoritmen, JSON/XML &amp; SQL vs. NoSQL (H5) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Zoeken:</strong> Lineair (<code>O(n)</code>, werkt op ongesorteerd) vs. <strong>Binair zoeken</strong> (<code>O(log n)</code>, vereist <strong>gesorteerde</strong> lijst; 1M items in max. 20 stappen!).</li>
+          <li><strong>Sorteren:</strong> <strong>Bubble Sort</strong> (<code>O(n²)</code>, buren wisselen) vs. <strong>Merge Sort</strong> (<code>O(n log n)</code>, verdeel-en-heers, vereist extra geheugen).</li>
+          <li><strong>TSP (Handelsreizigersprobleem):</strong> brute force = <code>O(n!)</code> → in praktijk gebruikt men <strong>heuristieken</strong> (Nearest Neighbor, Genetisch algoritme, Simulated annealing).</li>
+          <li><strong>Uitwisseling:</strong> <strong>JSON</strong> (lichtgewicht, key-value objecten, modern) vs. <strong>XML</strong> (tags, zwaarder).</li>
+          <li><strong>Databases:</strong> <strong>SQL (relationeel)</strong> = strikte tabellen &amp; relaties (financiën, strikte regels) vs. <strong>NoSQL (niet-relationeel)</strong> = flexibele JSON-documenten (social media, big data).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 4 -->
+    <section id="i4" class="panel">
+      <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1e293b, #0f2942);">
+        <h2>🎙️ Diepgaande Podcast: Blok 4 — AI, Security, Ethiek &amp; Agile (27:35)</h2>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.9rem;"><em>"Als je AI-agent de database overschrijft"</em> (<code>audio/IT_Blok4_Podcast.m4a</code>).</p>
+        <audio controls style="width:100%; outline:none;">
+          <source src="./audio/IT_Blok4_Podcast.m4a" type="audio/mp4" />
+          Je browser ondersteunt geen audio-element.
+        </audio>
+      </div>
+      <div class="card">
+        <h2>1. AI, Neurale Netwerken, LLM's &amp; Prompting (H6) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>ML vs. Traditioneel:</strong> Traditioneel = mens schrijft regels. ML = model leert patronen (gewichten) uit trainingsdata.</li>
+          <li><strong>Neuraal netwerk training:</strong> Voorspelling → <strong>Loss function</strong> (hoe fout) → <strong>Backpropagation</strong> → <strong>Gradient descent</strong> (gewichten aanpassen). Testen altijd op aparte <strong>testset</strong>!</li>
+          <li><strong>Overfitting</strong> (trainingsdata gememoriseerd, faalt op nieuwe data) vs. <strong>Underfitting</strong> (te weinig geleerd).</li>
+          <li><strong>LLM's:</strong> werken met <strong>tokens</strong> → <strong>embeddings</strong> (vectoren voor betekenis) → <strong>Transformer</strong> (<em>attention mechanism</em>, kijkt naar volledige invoer tegelijk) → voorspelt volgende token. <strong>Temperatuur = 0</strong> (deterministisch) vs. hoog (creatiever).</li>
+          <li><strong>3 trainingsfasen:</strong> 1. Pre-training → 2. Supervised fine-tuning (SFT) → 3. <strong>RLHF</strong> (Reinforcement Learning from Human Feedback).</li>
+          <li><strong>5 LLM-beperkingen:</strong> Hallucinaties · Bias · Knowledge cutoff · Context window · Geen echt begrip.</li>
+          <li><strong>AI-agent:</strong> LLM + <strong>tools</strong> (web, code, bestanden, terminal). Data-regel: <em>garbage in → garbage out</em>.</li>
+          <li><strong>Prompting:</strong> Taak + Context + Beperkingen. <strong>Zero-shot</strong> (geen voorbeelden) · <strong>Few-shot</strong> (met voorbeelden) · <strong>Chain-of-thought</strong> (stap voor stap redeneren) · <strong>Systeemprompt</strong> (persona/regels).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Verantwoorde IT: GDPR, Security, Duurzaamheid &amp; Ethiek (H7) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>GDPR &amp; Privacy:</strong> Persoonsgegevens = alles wat iemand identificeert (ook <strong>IP-adres, GPS, cookies</strong>!). Principes: <strong>Dataminimalisatie</strong>, <strong>Geïnformeerde toestemming</strong> (vrij, specifiek, herroepbaar), <strong>Privacy by Design</strong>, recht op inzage/correctie/vergetelheid/dataportabiliteit.</li>
+          <li><strong>CIA-driehoek:</strong> <strong>Confidentiality</strong> (encryptie) · <strong>Integrity</strong> (checksums, digitale handtekening) · <strong>Availability</strong> (back-ups, redundantie; bedreigd door DDoS).</li>
+          <li><strong>Encryptie:</strong> <strong>Symmetrisch</strong> (1 gedeelde sleutel, snel) · <strong>Asymmetrisch</strong> (publieke + private sleutel) · <strong>E2EE</strong> (provider kan niet meelezen).</li>
+          <li><strong>Bedreigingen &amp; Verdediging:</strong> Phishing, Social engineering, Malware, Data leaks. Gebruik <strong>MFA</strong>, wachtwoordmanager en het <strong>principe van minimale rechten (least privilege)</strong>.</li>
+          <li><strong>Duurzame IT:</strong> E-waste (Right to Repair, circulaire economie) · <strong>PUE</strong> (Power Usage Effectiveness: 1,0 = theoretisch perfect) · levensduur verlengen + efficiënte code.</li>
+          <li><strong>Ethiek &amp; SDG's:</strong> AI-ethiek (eerlijkheid, verantwoordelijkheid, transparantie, verklaarbaarheid, menselijk toezicht). <strong>Consequentialisme</strong> (gevolgen tellen) vs. <strong>Deontologie</strong> (principes/plichten tellen).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Softwareontwikkeling, Scrum &amp; CI/CD (H8) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Teamrollen:</strong> <strong>Product Owner (PO)</strong> (prioriteiten/productbacklog) · <strong>Scrum Master</strong> (proces &amp; obstakels) · <strong>Business/Functioneel Analist</strong> (user stories) · <strong>Dev</strong> · <strong>QA/Tester</strong> · <strong>UX/UI</strong> · <strong>DevOps</strong> (pipelines &amp; omgevingen).</li>
+          <li><strong>Scrum-ceremonies:</strong> Sprint Planning → Implementatie + <strong>Daily Stand-up</strong> (15 min sync) → <strong>Sprint Review</strong> (demo aan stakeholders) → <strong>Sprint Retrospectieve</strong> (proces verbeteren). <strong>DoD (Definition of Done)</strong> = alle kwaliteitseisen gehaald.</li>
+          <li><strong>CI/CD &amp; Git-flow:</strong> Feature branch → <strong>Pull Request (PR)</strong> + Code Review → <strong>CI Pipeline</strong> (dependencies + compile + automatische tests) → Merge in <code>development</code> / <code>main</code> → <strong>Continuous Delivery</strong> (handmatige klik naar live) vs. <strong>Continuous Deployment</strong> (automatisch live!).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Examenoefeningen (Test jezelf!)</h2>
+        <h3>Vraag 1 — Big O &amp; Datastructuur</h3>
+        <p>Je bouwt een Undo-functie in een editor én een printwachtrij. Welke datastructuren kies je en wat is de Big O-tijd van toevoegen/verwijderen?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p>Undo = <strong>Stack (LIFO)</strong> met <code>push/pop</code> in <strong>O(1)</strong>. Printwachtrij = <strong>Queue (FIFO)</strong> met <code>enqueue/dequeue</code> in <strong>O(1)</strong>.</p>
+        </details>
+
+        <h3>Vraag 2 — VM vs. Docker vs. Overfitting</h3>
+        <p>Waarom start een Docker-container in milliseconden terwijl een VM minuten duurt? En wat is het verschil tussen <em>overfitting</em> en <em>underfitting</em>?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p>Docker deelt de <strong>host-kernel</strong> en isoleert alleen het proces (geen heel gast-OS te booten zoals bij een VM).<br>
+          <strong>Overfitting:</strong> trainingsdata uit het hoofd geleerd, slecht op testset. <strong>Underfitting:</strong> te weinig geleerd, slecht op beide.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

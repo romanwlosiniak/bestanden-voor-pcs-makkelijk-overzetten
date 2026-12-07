@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systems Essentials Linux — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #273449; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.14);
+      --green: #34d399; --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #0f172a, #083344); border-bottom: 1px solid var(--border); padding: 24px 28px 18px; position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 1050px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(34,211,238,0.35); font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #083344; border-color: var(--accent); }
+    main { max-width: 1050px; margin: 24px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.18rem; color: var(--accent); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code { background: #0b1220; color: #67e8f9; padding: 2px 6px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.9em; }
+    pre { background: #0b1220; color: #67e8f9; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.88em; margin: 8px 0; }
+    .tip, .warn { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 0.94rem; }
+    .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #fef3c7; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--green); font-weight: 500; cursor: pointer; }
+    .check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>🐧 Systems Essentials Linux <span class="badge">Doel: 20/20 (Deel 1 gesloten boek!)</span></h1>
+      <p class="subtitle">Alle 11 modules (CLI, Bestanden, apt, Pipes/Filters, Regex, Gebruikers/Rechten, Bash &amp; Cron) + jouw examennotities.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('l1', this)">📁 Blok 1: CLI, Bestanden &amp; Pakketten (H1–6)</button>
+        <button class="tab-btn" onclick="showTab('l2', this)">🔍 Blok 2: Pipes, Filters &amp; Regex (H7–8)</button>
+        <button class="tab-btn" onclick="showTab('l3', this)">🔐 Blok 3: Gebruikers, Groepen &amp; Rechten (H9–10)</button>
+        <button class="tab-btn" onclick="showTab('l4', this)">⏱️ Blok 4: Bash, Crontab &amp; Oefeningen (H11)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BLOK 1 -->
+    <section id="l1" class="panel active">
+      <div class="card">
+        <h2>1. Basis, Bestanden, Mappen &amp; Zoeken (H1–H4) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Linux structuur:</strong> één boom vanaf <code>/</code> (root). Homefolder: <code>/home/student</code> (<code>~</code>). Root-user home: <code>/root</code>.</li>
+          <li><strong>Prompt:</strong> <code>student@linux-ess:~$</code> (<code>$</code> = gewone user, <code>#</code> = root).</li>
+          <li><strong>Help:</strong> <code>man &lt;commando&gt;</code> (bv. <code>man tee</code>) · <code>whatis &lt;commando&gt;</code> · <code>&lt;cmd&gt; --help</code>.</li>
+          <li><strong>Navigatie &amp; Beheer:</strong> <code>pwd</code> · <code>cd /pad</code> · <code>cd ~</code> · <code>cd ..</code> · <code>ls -la</code> (verborgen + details) · <code>mkdir -p a/b</code> · <code>touch file</code> · <code>cp -r src dst</code> · <code>mv oud nieuw</code> · <code>rm -rf map</code> (permanent, geen prullenbak!).</li>
+          <li><strong>Zoeken met <code>find</code>:</strong> <code>find /etc -name "*.conf"</code> (<code>-iname</code> = hoofdletterongevoelig; <code>-type f</code> = bestand, <code>-type d</code> = map).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Pakketten (apt) &amp; Bestandsinhoud (H5–H6) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Softwarebeheer (<code>apt</code>):</strong> <code>sudo apt update</code> (pakketlijsten vernieuwen) → <code>sudo apt upgrade</code> · <code>sudo apt install &lt;pkg&gt;</code> · <code>sudo apt remove &lt;pkg&gt;</code> (<code>purge</code> verwijdert ook configs) · <code>apt search &lt;naam&gt;</code>.</li>
+          <li><strong>Bestanden lezen:</strong> <code>cat</code> (alles) · <code>tac</code> (omgekeerd) · <code>more</code> / <code>less</code> (bladeren) · <code>head -n 5</code> (eerste 5) · <code>tail -n 5</code> (laatste 5; <code>tail -f</code> volgt live) · <code>wc -l / -w / -c</code> (regels, woorden, bytes).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 2 -->
+    <section id="l2" class="panel">
+      <div class="card">
+        <h2>1. Shell Quotes, Redirection &amp; Pipes (H7–H8) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Quotes:</strong> <code>"dubbele quotes"</code> behouden spaties én vullen <code>$variabelen</code> in. <code>'enkele quotes'</code> nemen alles letterlijk (geen variabele-vervanging).</li>
+          <li><strong>Redirection:</strong> <code>&gt;</code> (overschrijven) · <code>&gt;&gt;</code> (toevoegen/append) · <code>2&gt;</code> (stderr) · <code>|&amp;</code> (stdout + stderr samen doorpipen!).</li>
+          <li><strong><code>tee</code> (uit jouw examennotitie!):</strong> schrijft naar bestand én stuurt door naar stdout. Met <strong><code>tee -a</code></strong> voeg je toe aan het bestand i.p.v. te overschrijven (handig met <code>sudo tee -a /etc/...</code>!).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Filters: grep, cut, sort, uniq, tr, sed &amp; Regex (H8) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead><tr><th>Commando</th><th>Belangrijke flags &amp; gebruik</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>grep</code></strong></td><td><code>-i</code> (hoofdletterongevoelig) · <code>-v</code> (omgekeerd/inverted: regels ZONDER match) · <code>-E</code> (Extended Regex!) · <code>-w</code> (hele woord) · <code>-A1 / -B2 / -C1</code> (regels na/voor/rond match).</td></tr>
+            <tr><td><strong><code>cut</code></strong></td><td><code>cut -d ":" -f 1,6 /etc/passwd</code> (<code>-d</code> = delimiter, <code>-f</code> = velden).</td></tr>
+            <tr><td><strong><code>sort</code> &amp; <code>uniq</code></strong></td><td><code>sort | uniq</code> (<strong>⚠️ <code>uniq</code> werkt alleen na <code>sort</code>!</strong> <code>uniq -c</code> telt aantallen).</td></tr>
+            <tr><td><strong><code>tr</code></strong></td><td><code>tr 'a-z' 'A-Z'</code> · <code>tr -s ' '</code> (squeeze dubbels) · <code>tr -d ':'</code> (delete karakters).</td></tr>
+            <tr><td><strong><code>sed</code></strong></td><td><code>sed 's/oud/nieuw/gi'</code> (<code>g</code> = heel de regel, <code>i</code> = case-insensitive, <code>-i</code> = in bestand zelf aanpassen). Regels verwijderen: <code>sed '/Failed/d'</code>.</td></tr>
+          </tbody>
+        </table>
+        <div class="warn">
+          <strong>⚠️ Regex (<code>grep -E</code>) vs. File Globbing:</strong><br>
+          • In globbing betekent <code>*</code> = 0..n willekeurige tekens. In <strong>Regex</strong> betekent <code>*</code> = 0..n keer het <strong>vorige teken</strong>!<br>
+          • <code>+</code> = 1..n keer · <code>?</code> = 0 of 1 keer · <code>{3}</code> / <code>{1,3}</code> = exact/aantal keer · <code>.</code> = 1 willekeurig teken (letterlijke punt = <code>\.</code>).<br>
+          • <code>^</code> = begin van regel · <code>$</code> = einde van regel · <code>[a-zA-Z]</code> = karakterklasse · <code>[^0-9]</code> = ontkenning binnen haakjes · <code>|</code> = OF.
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOK 3 -->
+    <section id="l3" class="panel">
+      <div class="card">
+        <h2>1. Gebruikers &amp; Groepen (H9) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Bestanden:</strong> <code>/etc/passwd</code> (gebruikers, UID, home, shell — leesbaar voor iedereen) · <code>/etc/shadow</code> (wachtwoordhashes — enkel root!) · <code>/etc/group</code>.</li>
+          <li><strong>Commando's:</strong> <code>whoami</code> · <code>who</code> / <code>w</code> · <code>id</code> · <code>sudo useradd -m jan</code> · <code>sudo passwd jan</code> · <code>sudo usermod -aG sudo jan</code> · <code>sudo userdel -r jan</code> · <code>sudo groupadd team</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Rechten: chmod, chown &amp; ACL (H10) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong><code>ls -l</code>:</strong> bv. <code>-rwxr-xr--</code> → teken 1 = type (<code>-</code> bestand, <code>d</code> map, <code>l</code> symlink) + 3 groepjes van 3: <strong>User (u)</strong>, <strong>Group (g)</strong>, <strong>Other (o)</strong>.</li>
+          <li><strong>Octale waarden:</strong> <code>r = 4</code> · <code>w = 2</code> · <code>x = 1</code> · <code>- = 0</code>.
+            <ul>
+              <li><code>755</code> = <code>rwxr-xr-x</code> (standaard scripts/mappen) · <code>644</code> = <code>rw-r--r--</code> (standaard bestanden) · <code>700</code> = <code>rwx------</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Symbolisch:</strong> <code>chmod u+x script.sh</code> · <code>chmod g-w,o= bestand</code>.</li>
+          <li><strong>Eigenaar wijzigen:</strong> <code>sudo chown user:group bestand</code> (<code>-R</code> voor recursief).</li>
+          <li><strong>ACL (fijnmazige rechten):</strong> <code>getfacl bestand</code> · <code>setfacl -m u:jan:rw bestand</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 4 -->
+    <section id="l4" class="panel">
+      <div class="card">
+        <h2>1. Bash Scripts, Tar &amp; Crontab (H11) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Bash-script opbouw:</strong> regel 1 altijd de shebang <code>#!/bin/bash</code>, commentaar met <code>#</code>. Uitvoerbaar maken: <code>chmod +x script.sh</code> → starten: <code>./script.sh</code>.</li>
+          <li><strong>Archiveren (<code>tar</code>):</strong> inpakken: <code>tar -czvf backup.tar.gz map/</code> · uitpakken: <code>tar -xzvf backup.tar.gz</code>.</li>
+          <li><strong><code>crontab -e</code> (bewerken) / <code>crontab -l</code> (tonen):</strong> 5 tijdvelden + commando:
+            <pre>*  *  *  *  *  /pad/naar/script.sh
+│  │  │  │  └─ dag van week (0–7, 0 &amp; 7 = zondag)
+│  │  │  └──── maand (1–12)
+│  │  └─────── dag van maand (1–31)
+│  └────────── uur (0–23)
+└───────────── minuut (0–59)</pre>
+            <em>Voorbeeld: elke dag om 02:30 → <code>30 2 * * * /home/student/backup.sh</code></em>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Examenoefeningen (Deel 1 — zonder man/AI!)</h2>
+        <h3>Oefening 1 — Pipe + Filter</h3>
+        <p>Toon alle unieke IP-adressen uit <code>auth.log</code> die gefaald hebben (<code>Failed</code>, hoofdletterongevoelig) en schrijf ze erbij achteraan in <code>fouten.txt</code> zonder te overschrijven, terwijl je ze ook op het scherm ziet.</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <pre>grep -i "failed" auth.log | cut -d " " -f 11 | sort | uniq | tee -a fouten.txt</pre>
+        </details>
+
+        <h3>Oefening 2 — Rechten &amp; Regex</h3>
+        <p>1) Welke rechten geeft <code>chmod 740 run.sh</code>?<br>
+        2) Wat doet <code>grep -E "^[A-Z].*[0-9]$" lijst.txt</code>?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p><strong>1.</strong> <code>-rwxr-----</code> (Eigenaar: lezen+schrijven+uitvoeren, Groep: enkel lezen, Overigen: niets).<br>
+          <strong>2.</strong> Toont alle regels die <strong>beginnen met een hoofdletter</strong> en <strong>eindigen met een cijfer</strong>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

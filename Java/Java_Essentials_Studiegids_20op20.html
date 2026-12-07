@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Essentials — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #273449; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #f97316; --accent-soft: rgba(249,115,22,0.14);
+      --green: #34d399; --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #0f172a, #431407); border-bottom: 1px solid var(--border); padding: 24px 28px 18px; position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 1050px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(249,115,22,0.35); font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #431407; border-color: var(--accent); }
+    main { max-width: 1050px; margin: 24px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.18rem; color: var(--accent); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code { background: #0b1220; color: #fdba74; padding: 2px 6px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.9em; }
+    pre { background: #0b1220; color: #fdba74; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.88em; margin: 8px 0; }
+    .tip, .warn { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 0.94rem; }
+    .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #fef3c7; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--green); font-weight: 500; cursor: pointer; }
+    .check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>☕ Java Essentials <span class="badge">Doel: 20/20 (Schoolyear: zonder AI!)</span></h1>
+      <p class="subtitle">Alle 8 hoofdstukken (H1–H8) + jouw eigen lesnotities — geschreven om foutloos uit het hoofd te kunnen coderen.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('j1', this)">🧱 Blok 1: Basis, OOP &amp; Condities (H1–2)</button>
+        <button class="tab-btn" onclick="showTab('j2', this)">🔁 Blok 2: Lussen, ArrayList, String &amp; Arrays (H3–4)</button>
+        <button class="tab-btn" onclick="showTab('j3', this)">⚡ Blok 3: static, final, Overloading &amp; Associaties (H5–6)</button>
+        <button class="tab-btn" onclick="showTab('j4', this)">🧬 Blok 4: Overerving, Polymorfisme &amp; Utility (H7–8)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BLOK 1 -->
+    <section id="j1" class="panel active">
+      <div class="card">
+        <h2>1. Compilatie, Primitief vs. Referentie &amp; Encapsulatie (H1) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Flow:</strong> <code>.java</code> broncode → <code>javac</code> compiler → <code>.class</code> bytecode → <strong>JVM</strong> voert uit. Elke instructie eindigt op <code>;</code>.</li>
+          <li><strong>Primitieve types</strong> (waarde zit <em>direct in de doos</em>, kleine letter): <code>int</code>, <code>long</code>, <code>double</code>, <code>boolean</code> (<code>true/false</code>), <code>char</code> (enkele quotes <code>'A'</code>). <strong>Call by value:</strong> methode krijgt een kopie!</li>
+          <li><strong>Referentietypes</strong> (doos bevat een <em>verwijzing/adres</em> naar een object): <code>String</code>, zelfgeschreven klassen (<code>Car</code>). Aanmaken met <code>new</code>. <strong>Call by reference:</strong> methode kan gedeelde object aanpassen!</li>
+          <li><strong>Default waarden (alleen instantievariabelen!):</strong> <code>int/long → 0</code> · <code>double → 0.0</code> · <code>boolean → false</code> · <code>object/String → null</code>. <em>Lokale variabelen hebben GEEN default waarde!</em></li>
+          <li><strong>Encapsulatie:</strong> eigenschappen altijd <code>private</code>, toegang via <code>public</code> <strong>getters</strong> en <strong>setters</strong>.</li>
+          <li><strong>Shadowing &amp; <code>this.</code>:</strong> wanneer een parameter/lokale variabele dezelfde naam heeft als een instantievariabele, schaduwt die de eigenschap. Gebruik <code>this.title = title;</code> om naar het huidige object te verwijzen.</li>
+          <li><strong>Constructors:</strong> zelfde naam als klasse, <strong>geen return type (zelfs geen <code>void</code>!)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Scanner, Casting, Condities &amp; Validatie (H2) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <div class="warn">
+          <strong>⚠️ Examenvalkuilen H2:</strong><br>
+          1. <strong><code>Scanner</code> buffer-bug:</strong> na <code>nextInt()</code> / <code>nextDouble()</code> blijft <code>\n</code> in de buffer → doe altijd een extra <code>input.nextLine();</code> vóór je een echte <code>nextLine()</code> leest!<br>
+          2. <strong>Integer-deling:</strong> <code>7 / 2 == 3</code> (kapt decimalen af!). Oplossing: cast vóór de deling: <code>(double) a / b</code> (rangorde: <code>double &gt; long &gt; int</code>).<br>
+          3. <strong>Logische operatoren voorrang:</strong> <code>()</code> → <code>!</code> → <code>&amp;&amp;</code> → <code>||</code>.<br>
+          4. <strong>Validatie niet dupliceren:</strong> schrijf validatie in de <strong>setter</strong> en roep in de <strong>constructor</strong> gewoon <code>setFuelLevel(fuelLevel);</code> aan!
+        </div>
+        <ul>
+          <li><strong>Modulo <code>%</code>:</strong> rest bij deling (bv. <code>10 % 3 == 1</code>).</li>
+          <li><strong><code>char</code> is intern een getal (ASCII):</strong> <code>'0'–'9'</code> (48–57), <code>'A'–'Z'</code> (65–90), <code>'a'–'z'</code> (97–122).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 2 -->
+    <section id="j2" class="panel">
+      <div class="card">
+        <h2>1. Lussen &amp; ArrayList (H3) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong><code>while</code>:</strong> herhaalt zolang conditie <code>true</code> is (aantal keer vooraf onbekend; pas op voor oneindige lus!).</li>
+          <li><strong><code>for (int i = 0; i &lt; n; i++)</code>:</strong> als aantal iteraties vooraf bekend is.</li>
+          <li><strong><code>for (Car c : cars)</code> (for-each):</strong> doorloopt een lijst/array van voor naar achter zonder index.</li>
+          <li><strong><code>ArrayList&lt;Car&gt; cars = new ArrayList&lt;&gt;();</code></strong> (<code>import java.util.ArrayList;</code>):
+            <ul>
+              <li><code>cars.add(obj)</code> · <code>cars.size()</code> · <code>cars.get(index)</code> · <code>cars.contains(obj)</code> · <code>cars.remove(index)</code> · <code>cars.isEmpty()</code>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Strings (Immutable!), String.format &amp; Arrays (H4) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <div class="warn">
+          <strong>⚠️ Top-3 String-valkuilen op het examen:</strong><br>
+          1. <strong>Strings zijn immutable:</strong> <code>brand.toUpperCase();</code> doet NIETS als je het niet opslaat (<code>brand = brand.toUpperCase();</code>)!<br>
+          2. <strong>Vergelijk Strings NOOIT met <code>==</code>!</strong> (<code>==</code> vergelijkt geheugenreferenties). Gebruik altijd <code>s1.equals(s2)</code> of <code>s1.equalsIgnoreCase(s2)</code>.<br>
+          3. <strong><code>substring(1, 4)</code>:</strong> startindex <strong>inclusief</strong>, eindindex <strong>exclusief</strong>!
+        </div>
+        <ul>
+          <li><strong>Methoden:</strong> <code>length()</code> · <code>charAt(i)</code> · <code>indexOf("x")</code> · <code>contains()</code> · <code>startsWith()</code> · <code>endsWith()</code> · <code>strip()</code> · <code>replace()</code> · <code>isEmpty()</code> (<code>""</code>) vs. <code>isBlank()</code> (<code>"  "</code>) · <code>split(",")</code> (geeft <code>String[]</code>!).</li>
+          <li><strong><code>String.format(...)</code> / <code>System.out.printf(...)</code> (static method!):</strong> <code>%s</code> (String), <code>%d</code> (int), <code>%.2f</code> (double 2 dec.), <code>%10s</code> (rechts uitlijnen), <code>%-10s</code> (links uitlijnen).</li>
+          <li><strong>Arrays (vaste lengte!):</strong> <code>int[] nums = new int[5];</code> of <code>{1, 2, 3}</code>. Lengte opvragen via eigenschap <code>nums.length</code> (geen haakjes!). Let bij object-arrays op voor <code>null</code>-elementen!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 3 -->
+    <section id="j3" class="panel">
+      <div class="card">
+        <h2>1. static, final &amp; Overloading (H5) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong><code>static</code> variabele (klassevariabele):</strong> gedeeld door <strong>alle</strong> objecten van de klasse (bv. teller <code>count</code>).</li>
+          <li><strong><code>static</code> methode (klassemethode):</strong> aangeroepen op de klassenaam (<code>Car.isValidFuel("petrol")</code>, <code>Math.round(...)</code>, <code>Integer.parseInt("150")</code>, <code>Double.parseDouble("12.5")</code>, <code>String.format(...)</code>).</li>
+          <li><strong><code>final</code>:</strong> waarde mag 1x worden toegekend (in declaratie of constructor) en daarna nooit meer wijzigen. <strong><code>public static final</code></strong> = klasseconstante (NAAM_IN_HOOFDLETTERS).</li>
+          <li><strong>Method &amp; Constructor Overloading (examenvraag!):</strong> meerdere methoden/constructors met <strong>exact dezelfde naam</strong> in dezelfde klasse, maar een <strong>andere parameterlijst</strong> (verschil in aantal of type parameters — ander return type alleen is NIET genoeg!).</li>
+          <li><strong><code>this(...)</code>:</strong> roept vanuit één constructor een andere constructor in <strong>dezelfde</strong> klasse aan (moet op regel 1!).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Associaties &amp; NullPointerException (H6) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Associatie = heeft-een (<em>has-a</em>) relatie:</strong> bv. een <code>Course</code> heeft een <code>Teacher</code> (object opgeslagen als <code>private Teacher teacher;</code>).</li>
+          <li><strong>One-to-many:</strong> klasse houdt een <code>ArrayList&lt;Student&gt;</code> bij.</li>
+          <li><strong><code>NullPointerException</code> vermijden:</strong> niet-geïnitialiseerde objectvariabelen zijn <code>null</code>. Doe altijd <code>if (course.getTeacher() != null)</code> voordat je er een methode op aanroept!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 4 -->
+    <section id="j4" class="panel">
+      <div class="card">
+        <h2>1. Overerving, Overriding &amp; Polymorfisme (H7) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Overerving = is-een (<em>is-a</em>) relatie:</strong> <code>public class Student extends Person</code>.</li>
+          <li><strong>Constructors worden NIET overgeërfd!</strong> Roep in subklasse-constructor op <strong>regel 1</strong> de superconstructor aan met <code>super(...)</code> (anders roept Java automatisch <code>super()</code> zonder parameters aan).</li>
+          <li><strong>Access modifier <code>protected</code>:</strong> zichtbaar in klasse zelf + subklassen + zelfde package.</li>
+          <li><strong>Method Overriding (<code>@Override</code>):</strong> subklasse geeft eigen implementatie aan methode uit superklasse met <strong>exact dezelfde signatuur</strong> (naam + parameters + returntype). Gebruik <code>super.describe()</code> om de versie uit de superklasse erbij aan te roepen.</li>
+          <li><strong>Polymorfisme, <code>instanceof</code> &amp; Late binding:</strong>
+            <ul>
+              <li><code>Person p = new Student();</code> mag (want elke Student is een Person).</li>
+              <li><strong>Late binding:</strong> <code>p.describe()</code> voert de methode van <code>Student</code> uit (werkelijke objecttype!).</li>
+              <li>Methoden die alleen in <code>Student</code> staan aanroepen? Check eerst met <code>if (p instanceof Student)</code> en cast: <code>((Student) p).getStudentNumber()</code>!</li>
+            </ul>
+          </li>
+          <li><strong>Klasse <code>Object</code> (superklasse van álles):</strong> overschrijf <code>toString()</code> voor nette <code>System.out.println(obj)</code>, en genereer <code>equals()</code> + <code>hashCode()</code> (Alt+Insert) zodat <code>.equals()</code> en <code>ArrayList.contains()</code> inhoudelijk vergelijken i.p.v. referenties!</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Utility-klassen (H8) &amp; Examenoefeningen <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong><code>Math</code> (<code>java.lang</code>, alles <code>static</code>):</strong> <code>Math.round()</code>, <code>Math.ceil()</code>, <code>Math.floor()</code>, <code>Math.abs()</code>, <code>Math.pow()</code>, <code>Math.sqrt()</code>, <code>Math.PI</code>.</li>
+          <li><strong><code>Random</code> (<code>import java.util.Random;</code>):</strong> <code>Random r = new Random();</code> (of <code>new Random(42)</code> met vaste seed). <code>r.nextInt(10)</code> geeft <code>0 t/m 9</code> (bound is <em>exclusief</em>!).</li>
+          <li><strong><code>LocalDate</code> (<code>import java.time.LocalDate;</code>):</strong> geen <code>new</code>! Gebruik <code>LocalDate.now()</code> of <code>LocalDate.of(2026, 9, 10)</code>. Methoden: <code>getYear()</code>, <code>getMonthValue()</code>, <code>getDayOfMonth()</code>, <code>plusDays(x)</code>, <code>plusMonths(x)</code>, <code>isBefore()</code>, <code>isAfter()</code>.</li>
+          <li><strong><code>StringBuilder</code> (<code>java.lang</code>, <em>mutable</em>!):</strong> gebruik in lussen i.p.v. <code>+</code>! Methoden: <code>append()</code>, <code>insert()</code>, <code>reverse()</code>, <code>length()</code>, <code>toString()</code>.</li>
+        </ul>
+
+        <h3>Oefening — Overloading vs. Overriding</h3>
+        <p>Wat is het verschil tussen <em>method overloading</em> en <em>method overriding</em>? Welke fout zit er in: <code>Person p = new Student(); p.getStudentNumber();</code>?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p><strong>Overloading:</strong> zelfde naam, <em>andere parameters</em>, in <em>dezelfde</em> klasse.<br>
+          <strong>Overriding:</strong> zelfde naam én <em>zelfde signatuur</em>, in <em>subklasse</em> (<code>@Override</code>).<br>
+          <strong>Fout:</strong> <code>p</code> is gedeclareerd als <code>Person</code>, dus je kunt geen <code>Student</code>-specifieke methode aanroepen zonder <code>if (p instanceof Student)</code> + expliciete cast <code>((Student) p).getStudentNumber()</code>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

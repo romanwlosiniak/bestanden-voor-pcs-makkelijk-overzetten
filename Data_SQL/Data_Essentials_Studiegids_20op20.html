@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Essentials — Studiegids (20/20)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #451a03);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 28px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner { max-width: 1050px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245,158,11,0.35);
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #451a03; border-color: var(--accent); }
+    main { max-width: 1050px; margin: 24px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #0b1220;
+      color: #fcd34d;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #0b1220;
+      color: #fcd34d;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.88em;
+      margin: 8px 0;
+    }
+    .tip, .warn { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 0.94rem; }
+    .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #fef3c7; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    .check-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; color: var(--green); font-weight: 500; cursor: pointer;
+    }
+    .check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+      .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 12px; border-radius: 8px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); text-decoration: none; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .back-link:hover { background: rgba(56,189,248,0.22); text-decoration: none; }
+    .audio-zip-note { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(251,191,36,0.12); border-left: 3px solid #fbbf24; color: #fef3c7; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../PXL_1TIN_Studieplanning_20op20.html" onclick="if(window.parent!==window){event.preventDefault();window.parent.postMessage('pxl-close-guide','*');}">&#8592; Terug naar Studieplanning</a>
+      <h1>🗄️ Data Essentials <span class="badge">Doel: 20/20 (min. 16/20 · ≥7/20 per deel!)</span></h1>
+      <p class="subtitle">Normalisatie (NV0–NV3), ERD, PostgreSQL (H1–H6 + Subqueries, DML, DDL, Views) &amp; Formularium-valkuilen.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('d1', this)">📐 Blok 1: Normalisatie (NV0–NV3)</button>
+        <button class="tab-btn" onclick="showTab('d2', this)">🔗 Blok 2: ERD (Kardinaliteit &amp; Optionaliteit)</button>
+        <button class="tab-btn" onclick="showTab('d3', this)">🔍 Blok 3: SQL Basis, Functies &amp; Groepen</button>
+        <button class="tab-btn" onclick="showTab('d4', this)">⚡ Blok 4: JOINs, Subqueries, DML/DDL &amp; Views</button>
+        <button class="tab-btn" onclick="showTab('d5', this)">🎯 Blok 5: Examenvalkuilen &amp; Oefeningen</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BLOK 1: NORMALISATIE -->
+    <section id="d1" class="panel active">
+      <div class="card">
+        <h2>1. Sleutels <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Kandidaat-sleutel:</strong> 1 of meerdere attributen die elke rij uniek identificeren (minstens 1 per groep).</li>
+          <li><strong>Primaire sleutel (PK):</strong> gekozen kandidaat-sleutel; mag <strong>nooit <code>NULL</code></strong> zijn. Bij een meervoudige PK gaat uniciteit verloren als je 1 attribuut weglaat.</li>
+          <li><strong>Vreemde sleutel (FK):</strong> attribuut dat overeenkomt met de PK van een (andere of eigen) tabel.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. De 4 Normalisatiestappen volgens Codd (NV0 → NV3) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <table>
+          <thead><tr><th>Stap</th><th>Wat doe je precies?</th><th>Belangrijke examenregel</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NV0</strong><br>(Nulde)</td><td>a) <strong>Eigen gegevens</strong> schrappen (bv. gegevens van het bedrijf zelf op een factuur).<br>b) <strong>Procesgegevens</strong> schrappen (berekende totalen die je uit andere velden kunt afleiden).<br>c) <strong>Uitsplitsen</strong> naar atomaire velden (adres → straat + huisnr; naam → voornaam + familienaam).<br>d) Nodige <strong>ID's / nummers</strong> toevoegen.</td><td>Sla dit nooit over — alles start met een propere NV0!</td></tr>
+            <tr><td><strong>NV1</strong><br>(Eerste)</td><td><strong>Verwijder herhalende deelverzamelingen:</strong><br>1. Kies PK van de groep.<br>2. Duid herhalende groep t.o.v. die PK aan.<br>3. Herhaal de PK + herhalende groep als nieuwe groep.<br>4. Verwijder herhalende velden uit de oude groep.</td><td>Herhaal dit <strong>tot er géén nieuwe groepen meer ontstaan</strong>!</td></tr>
+            <tr><td><strong>NV2</strong><br>(Tweede)</td><td><strong>Alleen bij meervoudige PK!</strong> Verwijder attributen die functioneel afhankelijk zijn van <strong>slechts een deel</strong> van de sleutel:<br>1. Duid ze aan → 2. Zet ze met dat sleuteldeel in een nieuwe groep → 3. Verwijder ze uit de oude groep (<em>niet het sleuteldeel zelf!</em>).</td><td>Heeft een tabel een enkelvoudige PK? Dan is ze automatisch in NV2.</td></tr>
+            <tr><td><strong>NV3</strong><br>(Derde)</td><td>Verwijder attributen die functioneel afhankelijk zijn van <strong>andere (niet-sleutel) attributen</strong> (bv. <code>gemeente</code> hangt af van <code>postcode</code>; <code>afdeling</code> hangt af van <code>afdelingID</code>):<br>1. Maak aparte groep met dat attribuut als PK.<br>2. Laat die PK als <strong>FK</strong> staan in de oorspronkelijke groep.</td><td>"Verwijderen" = naar een nieuwe groep verhuizen, niet weggooien!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Integratie &amp; Foreign Keys <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Naamgeving na NV3:</strong> geef elke entiteitsklasse een tabelnaam in <strong>meervoudsvorm</strong> (<code>PROJECTEN</code>, <code>KLANTEN</code>, <code>GEMEENTES</code>) en duid elke <code>FK =&gt; tabel(pk)</code> aan.</li>
+          <li><strong>Integratie van meerdere documenten:</strong> 1) Normaliseer elk document apart tot NV3 → 2) Zet ze naast elkaar → 3) Groepen met <strong>dezelfde PK (kijk naar de waarde, niet naar de kolomnaam!)</strong> samenvoegen tot 1 groep (bv. <code>productnr</code> en <code>artikelnummer</code>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 2: ERD -->
+    <section id="d2" class="panel">
+      <div class="card">
+        <h2>1. Entity Relationship Diagram (gebouwd op NV3!) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Entiteit:</strong> rechthoek met tabelnaam, links kolom <code>PK</code> / <code>FK</code> (PK is <u>onderlijnd</u>).</li>
+          <li><strong>Kardinaliteit:</strong> <code>1:1</code> · <code>1:N</code> (FK staat altijd aan de N-kant!) · <code>N:M</code> (wordt opgelost met een tussentabel met <code>PK,FK1</code> en <code>PK,FK2</code>).</li>
+          <li><strong>Optionaliteit (verplicht vermelden op het examen!):</strong> <code>|</code> = <strong>verplicht</strong> (minstens 1) · <code>O</code> = <strong>niet verplicht</strong> (0 mogelijk).</li>
+        </ul>
+        <table>
+          <thead><tr><th>Symbool (Kraaienpootnotatie)</th><th>Betekenis</th></tr></thead>
+          <tbody>
+            <tr><td><code>||</code> (twee streepjes)</td><td><strong>Verplicht 1</strong> (exact 1)</td></tr>
+            <tr><td><code>|O</code> (streepje + cirkel)</td><td><strong>0 of 1</strong> (optioneel 1)</td></tr>
+            <tr><td><code>&gt;|</code> (kraaienpoot + streepje)</td><td><strong>Minstens 1</strong>, maar kunnen er ook meer zijn (1 of veel)</td></tr>
+            <tr><td><code>&gt;O</code> (kraaienpoot + cirkel)</td><td><strong>0, 1 of veel</strong> (optioneel veel)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BLOK 3: SQL BASIS, FUNCTIES & GROEPEN -->
+    <section id="d3" class="panel">
+      <div class="card">
+        <h2>1. SQL-clausules &amp; Uitvoeringsvolgorde <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <div class="tip">
+          <strong>Volgorde van uitvoering (niet hoe je het schrijft!):</strong><br>
+          <code>1. FROM / JOIN</code> → <code>2. WHERE</code> → <code>3. GROUP BY</code> → <code>4. HAVING</code> → <code>5. SELECT</code> → <code>6. DISTINCT</code> → <code>7. ORDER BY</code> → <code>8. LIMIT / OFFSET</code>.<br>
+          <em>Gevolg: een kolom-alias uit <code>SELECT</code> werkt WEL in <code>ORDER BY</code>, maar NIET in <code>WHERE</code> of <code>GROUP BY</code>!</em>
+        </div>
+        <ul>
+          <li><strong>Operatoren &amp; NULL:</strong> <code>IS [NOT] NULL</code> (nooit <code>= NULL</code>!) · <code>BETWEEN a AND b</code> (inclusief!) · <code>IN (...)</code> · <code>LIKE 'patroon'</code> (hoofdlettergevoelig; <code>%</code> = 0..n tekens, <code>_</code> = 1 teken).</li>
+          <li><strong>Precedentie:</strong> <code>(...)</code> → <code>* /</code> → <code>+ -</code> → <code>||</code> → <code>&lt; &gt; =</code> → <code>IS/LIKE/IN/BETWEEN/!=</code> → <code>NOT</code> → <code>AND</code> → <code>OR</code>.</li>
+          <li><strong>Sorteren:</strong> <code>ORDER BY kol1 DESC NULLS LAST, kol2 ASC</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Functies (Tekst, Getallen, Datums &amp; Conditioneel) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Tekst:</strong> <code>||</code> · <code>CONCAT_WS(' ', a, b)</code> · <code>UPPER/LOWER/INITCAP</code> · <code>LENGTH</code> · <code>SUBSTR(t, start, len)</code> (1-indexed!) · <code>LEFT/RIGHT</code> · <code>LPAD/RPAD</code> · <code>REPLACE</code> · <code>TRIM</code>.</li>
+          <li><strong>Getallen:</strong> <code>ROUND(g, n)</code> · <code>TRUNC(g, n)</code> · <code>MOD(deler, deeltal)</code>.</li>
+          <li><strong>Datums:</strong> <code>datum1 - datum2</code> = aantal dagen (numeric) · <code>datum + INTERVAL '1 month'</code> · <code>DATE_TRUNC('month', datum)</code> · <code>EXTRACT(YEAR/MONTH/DAY/DOW FROM datum)</code> (<code>DOW</code>: zondag=0 .. zaterdag=6!).</li>
+          <li><strong>Conversie:</strong> <code>TO_CHAR(datum, 'DD-MM-YYYY')</code> · <code>TO_DATE(str, fmt)</code> · <code>FM</code> onderdrukt spaties/voorloopnullen.</li>
+          <li><strong>Conditioneel:</strong> <code>COALESCE(a, b, ...)</code> (eerste niet-NULL) · <code>NULLIF(a, b)</code> (NULL als gelijk) · <code>CASE WHEN ... THEN ... ELSE ... END</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Groepfuncties, GROUP BY &amp; HAVING <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Groepfuncties:</strong> <code>AVG</code>, <code>SUM</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT(expr)</code> negeren allemaal <code>NULL</code>. <strong><code>COUNT(*)</code> telt <code>NULL</code>-rijen wél mee!</strong></li>
+          <li><strong>Gouden regel:</strong> Elke niet-geaggregeerde kolom in <code>SELECT</code> moet in <code>GROUP BY</code> staan.</li>
+          <li><strong><code>WHERE</code> vs. <code>HAVING</code>:</strong> <code>WHERE</code> filtert <em>rijen vóór het groeperen</em> (géén groepfuncties toegestaan!). <code>HAVING</code> filtert <em>groepen ná <code>GROUP BY</code></em> (wel groepfuncties!).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 4: JOINS, SUBQUERIES, DML/DDL & VIEWS -->
+    <section id="d4" class="panel">
+      <div class="card">
+        <h2>1. JOINs (Data uit meerdere tabellen) <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><code>JOIN t2 ON t1.fk = t2.pk</code> (standaard <code>INNER JOIN</code>: alleen matchende rijen).</li>
+          <li><code>JOIN t2 USING (kolom)</code> (als PK en FK dezelfde naam hebben → gebruik geen tabelalias voor <code>kolom</code> in SELECT/WHERE!).</li>
+          <li><code>LEFT [OUTER] JOIN</code> (alle rijen uit linkertabel behouden) · <code>RIGHT [OUTER] JOIN</code> · <code>FULL [OUTER] JOIN</code> · <code>CROSS JOIN</code> (cartesisch product).</li>
+          <li><strong>Self-join:</strong> tabel met zichzelf joinen via 2 aliassen (bv. <code>employees e JOIN employees m ON e.manager_id = m.employee_id</code>).</li>
+          <li><em>⚠️ Gebruik op het examen nooit <code>NATURAL JOIN</code>!</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Subqueries <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>Enkelvoudig (1 waarde):</strong> <code>WHERE salary &gt; (SELECT AVG(salary) FROM employees)</code> (<code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>!=</code>).</li>
+          <li><strong>Meerdere waarden:</strong> <code>IN</code>, <code>NOT IN</code>, <code>&gt; ANY</code> (groter dan kleinste), <code>&gt; ALL</code> (groter dan grootste).</li>
+        </ul>
+        <div class="warn">
+          <strong>⚠️ DE GROOTSTE SQL-VALKUIL (<code>NOT IN</code> + <code>NULL</code>):</strong><br>
+          Als een subquery in <code>WHERE x NOT IN (SELECT y FROM ...)</code> ook maar <strong>één <code>NULL</code></strong> teruggeeft, geeft de hele query <strong>0 rijen</strong> terug!<br>
+          <strong>Oplossing:</strong> Zet in de subquery altijd <code>WHERE y IS NOT NULL</code>!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. DML, Transacties, DDL, Views &amp; Sequences <label class="check-label"><input type="checkbox"> Gekend</label></h2>
+        <ul>
+          <li><strong>DML:</strong> <code>INSERT INTO tabel(kol) VALUES (...)</code> · <code>UPDATE tabel SET kol = val WHERE ...</code> · <code>DELETE FROM tabel WHERE ...</code>.</li>
+          <li><strong>Transacties:</strong> <code>BEGIN;</code> → <code>SAVEPOINT sp1;</code> → <code>ROLLBACK [TO sp1];</code> of <code>COMMIT;</code>.</li>
+          <li><strong>DDL:</strong> <code>CREATE TABLE ... (kol type CONSTRAINT naam PRIMARY KEY / NOT NULL / UNIQUE / CHECK(...) / REFERENCES tabel(pk))</code> (of als tabelconstraint onderaan). <code>ALTER TABLE ... ADD / DROP ...</code> · <code>DROP TABLE ... CASCADE</code>.</li>
+          <li><strong>Views:</strong> <code>CREATE OR REPLACE VIEW naam_vu AS SELECT ... [WITH CASCADED CHECK OPTION];</code></li>
+          <li><strong>Sequences &amp; Index:</strong> <code>CREATE SEQUENCE ...</code> + <code>nextval('seq')</code> · <code>CREATE INDEX idx ON tabel(kol);</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOK 5: EXAMENVALKUILEN & OEFENINGEN -->
+    <section id="d5" class="panel">
+      <div class="card">
+        <h2>1. Examenoefeningen (Test jezelf!)</h2>
+
+        <h3>Oefening 1 — De <code>NOT IN</code>-valkuil</h3>
+        <p>Je wilt alle medewerkers vinden die <strong>geen manager</strong> zijn (<code>employee_id</code> komt niet voor als <code>manager_id</code>). Waarom faalt onderstaande query op de HR-databank, en hoe fix je hem?</p>
+        <pre>SELECT employee_id, last_name
+FROM employees
+WHERE employee_id NOT IN (SELECT manager_id FROM employees);</pre>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p>De directeur heeft <code>manager_id IS NULL</code>. Door die ene <code>NULL</code> geeft <code>NOT IN</code> <strong>0 rijen</strong>! Fix: voeg <code>WHERE manager_id IS NOT NULL</code> toe in de subquery.</p>
+        </details>
+
+        <h3>Oefening 2 — <code>WHERE</code> vs. <code>HAVING</code> &amp; <code>COUNT</code></h3>
+        <p>Toon per afdeling (<code>department_id</code>) het aantal medewerkers met een commissie (<code>commission_pct</code> niet leeg), maar alleen voor afdelingen met minstens 5 zulke medewerkers.</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <pre>SELECT department_id, COUNT(commission_pct) AS aantal
+FROM employees
+WHERE commission_pct IS NOT NULL
+GROUP BY department_id
+HAVING COUNT(commission_pct) &gt;= 5;</pre>
+        </details>
+
+        <h3>Oefening 3 — Normalisatie NV3</h3>
+        <p>Gegeven in NV2: <code>FACTUREN(<u>factuurnr</u>, datum, klantnr, klantnaam, postcode, gemeente)</code>. Welke stap ontbreekt voor NV3?</p>
+        <details style="cursor:pointer;">
+          <summary style="color:var(--green); font-weight:600;">▶ Klik voor oplossing</summary>
+          <p><code>klantnaam, postcode, gemeente</code> hangen af van <code>klantnr</code> (niet-sleutel), en <code>gemeente</code> hangt af van <code>postcode</code>! Resultaat in NV3:<br>
+          • <code>FACTUREN(<u>factuurnr</u>, datum, klantnr FK)</code><br>
+          • <code>KLANTEN(<u>klantnr</u>, klantnaam, postcode FK)</code><br>
+          • <code>GEMEENTES(<u>postcode</u>, gemeente)</code></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  
+    (function () {
+      function openTabById(tabId) {
+        if (!tabId) return;
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+        if (panel && btn) showTab(tabId, btn);
+      }
+      function openFromHash() {
+        const h = (window.location.hash || '').replace('#', '');
+        if (h) openTabById(h);
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const fromTab = params.get('from');
+        const backLink = document.querySelector('.back-link');
+        if (backLink && fromTab && /^p[1-3]$/.test(fromTab)) {
+          backLink.setAttribute('href', '../PXL_1TIN_Studieplanning_20op20.html#' + fromTab);
+        }
+        openFromHash();
+        if (window.parent !== window) {
+          document.querySelectorAll('audio').forEach(function (el) {
+            const note = document.createElement('p');
+            note.className = 'audio-zip-note';
+            note.style.display = 'block';
+            note.textContent = '\u2139\uFE0F Audio-podcasts werken zodra je het .zip-bestand eerst uitpakt (of opent via de uitgepakte map PXL_1TIN_Samenvattingen_Compleet).';
+            el.insertAdjacentElement('afterend', note);
+          });
+        }
+      });
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'pxl-open-tab' && e.data.tab) {
+          openTabById(e.data.tab);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
