@@ -203,7 +203,7 @@
         if (e.key === 'Escape' && overlay.classList.contains('open')) closeGuide();
       });
 
-      if (!window.__PXL_EXTRACTED__) {
+      if (!window.__PXL_EXTRACTED__ && location.protocol === 'file:') {
         const banner = document.getElementById('zip-banner');
         if (banner) banner.style.display = 'block';
 
